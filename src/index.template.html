@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipermodelo · documentação de modelos Power BI</title>
+<meta name="description" content="Gera a documentação técnica de modelos Power BI (.pbit) em hipertexto, no padrão visual do Design System gov.br. Processamento 100% local no navegador.">
+<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap">
+<style id="doc-style">
+/*__DOC_CSS__*/
+</style>
+<style>
+/* ---------- tela do Hipermodelo ---------- */
+main.app{max-width:1120px;padding:24px 32px 64px;margin:0 auto}
+.panel{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:24px 32px;margin-bottom:16px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--blue-warm-vivid-30);border-radius:var(--r-md);padding:40px 16px;cursor:pointer;text-align:center;background:var(--blue-warm-vivid-5);color:var(--head);transition:border-color .15s}
+[data-theme=dark] .drop{background:var(--alt)}
+.drop:hover,.drop.over{border-color:var(--interactive);background-image:linear-gradient(rgba(var(--interactive-rgb),.08),rgba(var(--interactive-rgb),.08))}
+.drop:focus-within{outline:4px dashed var(--focus);outline-offset:2px}
+.drop svg{width:44px;height:44px;color:var(--interactive)}
+.drop b{font-size:var(--fs-up-01);font-weight:600}
+.drop span{color:var(--muted)}
+.drop .fname{margin-top:4px;font-weight:600;color:var(--interactive)}
+.opts .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:16px}
+.opts label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--color)}
+.opts input[type=text]{height:40px;border:1px solid var(--gray-40);border-radius:var(--r-sm);padding:0 12px;font:var(--fs-base) var(--font-family-base);background:var(--surface);color:var(--color)}
+.opts label.chk{flex-direction:row;align-items:center;gap:10px;font-weight:500}
+.opts input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue-warm-vivid-70)}
+.help ol{margin:0;padding:12px 16px 12px 40px}.help li{margin:4px 0}
+.privacy{margin:12px 0 0;font-size:13px}
+.msg{display:flex;border-radius:var(--r-sm);overflow:hidden;margin:0 0 16px;background:var(--blue-warm-vivid-5)}
+.msg::before{content:"i";flex:0 0 48px;display:grid;place-items:center;background:var(--blue-warm-vivid-60);color:#fff;font:700 20px Georgia,serif}
+.msg.ok{background:var(--green-cool-vivid-5)}.msg.ok::before{content:"✓";background:var(--green-cool-vivid-50);font-family:var(--font-family-base)}
+.msg.err{background:#fde0db}.msg.err::before{content:"!";background:var(--red-vivid-50)}
+.msg div{padding:14px 20px;color:var(--gray-80)}
+.msg ul{margin:6px 0 0;padding-left:20px}
+[data-theme=dark] .msg{background:var(--alt)}[data-theme=dark] .msg div{color:#fff}
+.res-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.res-head h2{margin:0 0 4px}
+.res-head p{margin:0}
+.res-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+#preview{width:100%;height:78vh;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;display:block}
+@media (max-width:760px){main.app{padding:16px 12px 48px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header class="br-header" id="hdr"><div class="in">
+<div class="titles"><div class="ttl">Hipermodelo</div><div class="hsub">Documentação de modelos Power BI em hipertexto · padrão visual do Design System gov.br</div></div>
+<span class="sp"></span>
+<div class="actions"><button class="br-button primary" id="theme" type="button" title="Alternar tema claro/escuro"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg><span class="lbl">Tema escuro</span></button></div>
+</div></header>
+<main class="app">
+<div class="br-breadcrumb">Ferramentas &rsaquo; Power BI &rsaquo; <b>Hipermodelo</b></div>
+<div class="cover"><h1>Gerar documentação do modelo</h1><p>Carregue o arquivo .pbit e baixe o documento HTML pronto: visão geral, fontes e linhagem, relacionamentos, dicionário de dados, catálogo de medidas e páginas do relatório.</p></div>
+<section class="panel">
+<label class="drop" id="drop" tabindex="-1">
+<input type="file" id="file" accept=".pbit,.bim,.json" style="position:absolute;opacity:0;width:1px;height:1px">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<b>Arraste o arquivo .pbit aqui</b><span>ou clique para selecionar</span><span class="fname" id="fname"></span>
+</label>
+<details class="box opts"><summary>Opções do documento</summary><div class="grid2">
+<label>Nome do modelo no documento<input type="text" id="o-title" placeholder="Padrão: nome do arquivo"></label>
+<label>Trilha (breadcrumb)<input type="text" id="o-crumb" value="Documentação técnica"></label>
+<label class="chk"><input type="checkbox" id="o-mask"> Ocultar servidores nas strings de conexão</label>
+<label class="chk"><input type="checkbox" id="o-report" checked> Incluir a seção “Páginas e visuais”</label>
+</div></details>
+<details class="box help"><summary>Como gerar o arquivo .pbit</summary><ol>
+<li>Abra o relatório no Power BI Desktop.</li>
+<li>Vá em <b>Arquivo › Exportar › Modelo do Power BI</b> e salve o arquivo .pbit.</li>
+<li>Arraste o .pbit para a área acima. O .pbit leva o modelo e o layout do relatório, mas não os dados.</li>
+</ol><p class="muted" style="padding:0 16px 12px;margin:0">O .pbix não serve: o modelo dentro dele é binário e fechado. Também são aceitos arquivos <code>model.bim</code> (sem a seção de relatório).</p></details>
+<p class="privacy muted">O arquivo é lido só no seu navegador; nada é enviado para a internet.</p>
+</section>
+<div id="msg"></div>
+<section class="panel" id="result" hidden>
+<div class="res-head"><div><h2 id="r-title"></h2><p id="r-sum" class="muted"></p></div>
+<div class="actions"><button class="br-button" id="open" type="button">Abrir em nova aba</button><button class="br-button primary" id="dl" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Baixar documento (.html)</button></div></div>
+<iframe id="preview" title="Pré-visualização do documento gerado"></iframe>
+</section>
+</main>
+<footer class="br-footer"><div class="in"><span><b>Hipermodelo</b> __VERSION__ · processamento 100% local, nenhum arquivo sai do seu computador</span><span>Padrão visual: Design System gov.br · ferramenta independente, sem vínculo oficial com o governo</span></div></footer>
+<script type="text/plain" id="doc-js">
+/*__DOC_JS__*/
+</script>
+<script>
+/*__ENGINE__*/
+
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var runtime = { css: $('doc-style').textContent.trim(), js: $('doc-js').textContent.trim() };
+  var src = null, html = '', fname = 'documentacao.html';
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var tb = $('theme'), tl = tb.querySelector('.lbl');
+  function setT(t) { document.documentElement.setAttribute('data-theme', t); tl.textContent = t === 'dark' ? 'Tema claro' : 'Tema escuro'; store('pbi-gen-theme', t); }
+  if (load('pbi-gen-theme')) setT(load('pbi-gen-theme'));
+  tb.onclick = function () { setT(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+
+  function msg(kind, text, list) {
+    $('msg').innerHTML = text ? '<div class="msg ' + kind + '"><div>' + text + (list && list.length ? '<ul>' + list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' : '';
+  }
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) handle(f); });
+  $('file').addEventListener('change', function () { if (this.files[0]) handle(this.files[0]); this.value = ''; });
+
+  async function handle(f) {
+    $('fname').textContent = f.name;
+    if (typeof DecompressionStream === 'undefined') { msg('err', 'Este navegador não tem suporte à descompactação nativa. Use uma versão recente do Edge, Chrome ou Firefox.'); return; }
+    msg('info', 'Lendo <b>' + f.name.replace(/</g, '&lt;') + '</b>…');
+    try { src = await PBIDoc.load(f); build(); }
+    catch (e) { console.error(e); src = null; $('result').hidden = true; msg('err', e.message || String(e)); }
+  }
+  function opts() {
+    return { title: $('o-title').value.trim() || null, crumb: $('o-crumb').value.trim() || 'Documentação técnica', mask: $('o-mask').checked, noReport: !$('o-report').checked };
+  }
+  function build() {
+    if (!src) return;
+    var t0 = performance.now();
+    var D = PBIDoc.analyze(src, opts());
+    html = PBIDoc.render(D, runtime);
+    window.__lastDoc = html;
+    fname = D.name.replace(/[\\/:*?"<>|]+/g, '_').trim() + '_documentacao.html';
+    var R = D.report;
+    $('r-title').textContent = D.name;
+    $('r-sum').textContent = [D.tables.length + ' tabelas', D.measures.length + ' medidas', D.rels.length + ' relacionamentos', R ? R.pages.length + ' páginas · ' + R.nVis + ' visuais' : null].filter(Boolean).join(' · ');
+    var warns = [];
+    if (!src.layout && !src.pbir && !opts().noReport) warns.push('O arquivo não traz o layout do relatório; a seção “Páginas e visuais” não foi gerada.');
+    if (R) { var miss = 0, cnt = function (r) { if (r.kind === 'miss') miss++; }; R.reportFilters.forEach(cnt); R.pages.forEach(function (p) { p.filters.forEach(cnt); p.visuals.forEach(function (v) { v.fields.concat(v.fmt, v.filters).forEach(cnt); }); }); if (miss) warns.push(miss + ' referência(s) de visuais apontam para campos que não existem no modelo (destacadas em amarelo na seção 6).'); }
+    msg('ok', 'Documento gerado em ' + Math.round(performance.now() - t0) + ' ms. Confira a pré-visualização e baixe o arquivo.', warns);
+    $('preview').srcdoc = html;
+    $('result').hidden = false;
+  }
+  ['o-title', 'o-crumb'].forEach(function (id) { $(id).addEventListener('change', build); });
+  ['o-mask', 'o-report'].forEach(function (id) { $(id).addEventListener('change', build); });
+  function blob() { return new Blob([html], { type: 'text/html;charset=utf-8' }); }
+  $('dl').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(blob()); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  $('open').onclick = function () { var u = URL.createObjectURL(blob()); window.open(u, '_blank'); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); };
+})();
+</script>
+</body>
+</html>
