@@ -1,0 +1,25 @@
+name: Anexar arquivos à versão
+
+# Ao publicar uma release no GitHub (Releases › Draft a new release), monta o Hipermodelo
+# e anexa o hipermodelo.html (uso offline) e o .pbit de exemplo.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  anexar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Montar o Hipermodelo
+        run: python3 build.py
+
+      - name: Anexar à release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/hipermodelo.html examples/exemplo-obras-municipais.pbit --clobber
