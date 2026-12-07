@@ -1,0 +1,15 @@
+{
+  "name": "hipermodelo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Documentação de modelos Power BI (.pbit) em hipertexto, no padrão visual do Design System gov.br.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "exemplo": "python3 tools/gerar_exemplo.py",
+    "test": "python3 build.py && node tests/smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

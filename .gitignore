@@ -1,0 +1,13 @@
+# gerado pelo build.py
+dist/
+_site/
+node_modules/
+
+# nunca versionar arquivos reais do Power BI (podem conter dados ou estrutura de clientes)
+*.pbix
+*.pbit
+!examples/exemplo-obras-municipais.pbit
+
+.DS_Store
+Thumbs.db
+__pycache__/
