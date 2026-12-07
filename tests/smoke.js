@@ -17,12 +17,33 @@ const SAVE = process.argv.includes('--salvar');
   page.on('pageerror', e => errors.push('app: ' + e.message));
   await page.route(/^https?:/, r => r.abort()); // offline: fontes externas são opcionais
   await page.goto('file://' + APP, { waitUntil: 'domcontentloaded' });
+  // apresentação: deve abrir primeiro e o botão "Começar agora" leva à tela de geração
+  if (!(await page.isVisible('#view-intro')) || (await page.isVisible('#view-app'))) errors.push('a apresentação não abriu primeiro');
+  if (SAVE) {
+    await page.waitForTimeout(1600);
+    await page.screenshot({ path: path.join(ROOT, 'docs', 'tela-inicial.png') });
+    await page.evaluate(() => { document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')); document.getElementById('privacidade').scrollIntoView(); });
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(ROOT, 'docs', 'tela-inicial-privacidade.png') });
+  }
+  await page.click('#cta-hero');
+  await page.waitForTimeout(200);
+  if (!(await page.isVisible('#view-app')) || (await page.isVisible('#view-intro'))) errors.push('o botão Começar agora não abriu a tela de geração');
   await page.setInputFiles('#file', PBIT);
   await page.waitForFunction(() => window.__lastDoc || document.querySelector('.msg.err'), { timeout: 30000 });
   const err = await page.evaluate(() => { const e = document.querySelector('.msg.err'); return e && e.textContent; });
   if (err) throw new Error('O gerador recusou o arquivo: ' + err);
   const html = await page.evaluate(() => window.__lastDoc);
   if (SAVE) await page.screenshot({ path: path.join(ROOT, 'docs', 'tela-hipermodelo.png') });
+  if (!/documento gerado em/.test(html)) errors.push('a data de geração deveria aparecer por padrão');
+  // opção "Ocultar a data de geração"
+  await page.click('details.opts summary');
+  await page.check('#o-nodate');
+  await page.waitForTimeout(200);
+  const semData = await page.evaluate(() => window.__lastDoc);
+  if (/gerado em|Gerado em \d/.test(semData)) errors.push('a opção de ocultar a data não removeu todas as datas');
+  await page.uncheck('#o-nodate');
+  await page.click('details.opts summary');
 
   const tmp = path.join(require('os').tmpdir(), 'hipermodelo-smoke.html');
   fs.writeFileSync(tmp, html);
