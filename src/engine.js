@@ -863,7 +863,9 @@ function render(D, runtime) {
     ['Descrições preenchidas', `tabelas ${pct(D.tables.filter(t => t.desc).length, D.tables.length)} · colunas ${pct(allCols.filter(c => c.desc).length, allCols.length)} · medidas ${pct(D.measures.filter(m => m.desc).length, D.measures.length)}`, 'Quantos itens têm a descrição oficial preenchida no Power BI (preenchidos/total). Quanto maior, mais completo fica este documento.'],
     D.compat ? ['Nível de compatibilidade', esc(D.compat) + (D.culture ? ' · cultura ' + esc(D.culture) : ''), 'Versão do formato interno do modelo, usada por ferramentas técnicas de publicação. A cultura é o idioma e a região que definem os formatos de data e número.'] : null,
     D.pbiVersion ? ['Versão do Power BI Desktop', esc(D.pbiVersion), 'Versão do programa que salvou o arquivo pela última vez.'] : null,
-    ['Geração', fmtDate(D.generated) + ', com o Hipermodelo ' + esc(HM_VERSION) + ', a partir do arquivo ' + esc(D.fileName), 'Quando este documento foi gerado. Não indica a data dos dados nem da última atualização do painel.']
+    o.hideDate
+      ? ['Geração', 'Hipermodelo ' + esc(HM_VERSION) + ', a partir do arquivo ' + esc(D.fileName), 'Ferramenta e arquivo usados para gerar este documento.']
+      : ['Geração', fmtDate(D.generated) + ', com o Hipermodelo ' + esc(HM_VERSION) + ', a partir do arquivo ' + esc(D.fileName), 'Quando este documento foi gerado. Não indica a data dos dados nem da última atualização do painel.']
   ].filter(Boolean);
   const kpis = [
     [D.tables.length, 'tabelas'], [D.measures.length, 'medidas (indicadores calculados)'], [nCols, `colunas (${nCalc} calculadas)`],
@@ -1118,9 +1120,9 @@ ${menu}
 <div class="scrim" id="scrim"></div>
 <main>
 <div class="br-breadcrumb">${esc(crumb)} &rsaquo; Power BI &rsaquo; <b>${esc(D.name)}</b></div>
-<div class="cover"><h1>Documentação do modelo semântico</h1><p>Como o painel ${esc(D.name)} foi construído: de onde vêm os dados, como as tabelas se ligam, o que significa cada campo e como cada indicador é calculado${R ? ', além do conteúdo de cada página do relatório' : ''}. Cada seção começa com um resumo em linguagem simples, seguido do detalhamento técnico. Gerado em ${fmtDate(D.generated)}.</p></div>
+<div class="cover"><h1>Documentação do modelo semântico</h1><p>Como o painel ${esc(D.name)} foi construído: de onde vêm os dados, como as tabelas se ligam, o que significa cada campo e como cada indicador é calculado${R ? ', além do conteúdo de cada página do relatório' : ''}. Cada seção começa com um resumo em linguagem simples, seguido do detalhamento técnico. ${o.hideDate ? '' : 'Gerado em ' + fmtDate(D.generated) + '.'}</p></div>
 ${sec('visao', 1, H('Visão geral', 'o modelo em poucas palavras'), s1, true)}${sec('fontes', 2, H('Fontes e linhagem', 'de onde vêm os dados'), s2, false)}${sec('relac', 3, H('Modelo e relacionamentos', 'como as tabelas se ligam'), s3)}${sec('tabelas', 4, H('Dicionário de dados', 'o que cada tabela e coluna guarda'), s4)}${sec('medidas', 5, H('Catálogo de medidas · ' + D.measures.length, 'como cada indicador é calculado'), s5)}${R ? sec('paginas', 6, H('Páginas e visuais · ' + R.pages.length, 'o que aparece em cada tela do relatório'), s6, false) : ''}${sec('glossario', nG, H('Glossário', 'termos técnicos explicados'), s7)}</main></div>
-<footer class="br-footer"><div class="in"><span><b>Fonte:</b> arquivo ${esc(D.fileName)} · documento gerado em ${fmtDate(D.generated)}</span><span>Gerado com Hipermodelo · padrão visual do Design System gov.br</span></div></footer>
+<footer class="br-footer"><div class="in"><span><b>Fonte:</b> arquivo ${esc(D.fileName)}${o.hideDate ? '' : ' · documento gerado em ' + fmtDate(D.generated)}</span><span>Gerado com Hipermodelo · padrão visual do Design System gov.br</span></div></footer>
 <script>
 ${runtime.js}
 <\/script>
