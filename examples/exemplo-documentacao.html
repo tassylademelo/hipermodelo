@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Hipermodelo 1.0.0">
+<title>Documentação do modelo · exemplo-obras-municipais</title>
+<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap">
+<style>
+/* Tokens oficiais do Design System gov.br (@govbr-ds/core 3.7.0) — famílias usadas: azul, verde, amarelo, laranja, vermelho + cinzas neutros */
+:root{
+--blue-warm-vivid-5:#edf5ff;--blue-warm-vivid-10:#d4e5ff;--blue-warm-vivid-30:#81aefc;--blue-warm-vivid-50:#2670e8;--blue-warm-vivid-60:#155bcb;--blue-warm-vivid-70:#1351b4;--blue-warm-vivid-80:#0c326f;--blue-warm-vivid-90:#071d41;--blue-warm-20:#c5d4eb;
+--gray-2:#f8f8f8;--gray-5:#f0f0f0;--gray-10:#e6e6e6;--gray-20:#ccc;--gray-40:#888;--gray-60:#636363;--gray-80:#333;
+--green-cool-vivid-5:#e3f5e1;--green-cool-vivid-50:#168821;--red-vivid-50:#e52207;--yellow-vivid-5:#fff5c2;--yellow-vivid-20:#ffcd07;--orange-vivid-50:#c05600;--gold-vivid-20:#ffbe2e;--gold-vivid-40:#c2850c;
+--font-family-base:Rawline,Raleway,sans-serif;
+--fs-down-01:11.662px;--fs-base:14px;--fs-up-01:16.8px;--fs-up-02:20.16px;--fs-up-03:24.192px;--fs-up-04:29.036px;--fs-up-05:34.832px;
+--r-sm:4px;--r-md:8px;--shadow-sm:0 1px 6px rgba(0,0,0,.16);--shadow-md:0 3px 6px rgba(0,0,0,.16);
+--hh:72px;--menu-w:300px;
+--page:var(--gray-2);--surface:#fff;--alt:var(--gray-5);--border:var(--gray-20);--color:var(--gray-80);--muted:var(--gray-60);--interactive:var(--blue-warm-vivid-70);--interactive-rgb:19,81,180;--head:var(--blue-warm-vivid-90);--code:var(--gray-2);--focus:var(--gold-vivid-40)}
+[data-theme=dark]{--page:var(--blue-warm-vivid-90);--surface:#0a2654;--alt:#0f3168;--border:rgba(255,255,255,.18);--color:#fff;--muted:#c5d4eb;--interactive:var(--blue-warm-20);--interactive-rgb:197,212,235;--head:#fff;--code:#061733;--focus:var(--gold-vivid-20)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
+body{margin:0;font-family:var(--font-family-base);font-size:var(--fs-base);line-height:1.62;background:var(--page);color:var(--color);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--interactive);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:4px dashed var(--focus);outline-offset:2px}
+code{font:13px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--alt);padding:1px 6px;border-radius:var(--r-sm)}
+code.sm{font-size:12px;white-space:normal;word-break:break-all}
+.muted{color:var(--muted)}
+svg{flex:none}
+/* ---------- br-header ---------- */
+.br-header{position:sticky;top:0;z-index:40;background:var(--surface);box-shadow:var(--shadow-sm);padding:12px 0}
+.br-header .in{padding:0 24px;display:flex;align-items:center;gap:16px}
+.br-header .titles{min-width:0}
+.br-header .ttl{font-size:var(--fs-up-02);font-weight:500;color:var(--head);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-header .hsub{font-size:var(--fs-down-01);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-header .sp{flex:1}
+.br-header .actions{display:flex;gap:8px}
+/* ---------- br-button ---------- */
+.br-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:100em;font:600 var(--fs-base) var(--font-family-base);cursor:pointer;white-space:nowrap;border:1px solid var(--interactive);background:var(--surface);color:var(--interactive)}
+.br-button svg{width:16px;height:16px}
+.br-button:hover{background-image:linear-gradient(rgba(var(--interactive-rgb),.16),rgba(var(--interactive-rgb),.16))}
+.br-button.primary{background:var(--blue-warm-vivid-70);color:#fff;border-color:var(--blue-warm-vivid-70)}
+[data-theme=dark] .br-button.primary{background:var(--blue-warm-20);color:var(--blue-warm-vivid-90);border-color:var(--blue-warm-20)}
+.br-button.circle{width:40px;padding:0;border-color:transparent;background:transparent}
+.br-button.circle svg{width:20px;height:20px}
+/* ---------- layout ---------- */
+.layout{display:flex;align-items:flex-start}
+main{flex:1;min-width:0;padding:24px 32px 64px;max-width:1240px;margin:0 auto}
+/* ---------- br-menu (recolhível) ---------- */
+.br-menu{flex:0 0 var(--menu-w);width:var(--menu-w);position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow:auto;background:var(--surface);box-shadow:var(--shadow-sm);z-index:20}
+.br-menu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 24px;border-bottom:1px solid var(--border)}
+.br-menu .menu-head b{font-size:var(--fs-down-01);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.menu-item{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.menu-link{flex:1;display:flex;align-items:center;gap:12px;padding:12px 8px 12px 20px;color:var(--interactive);font-weight:500;border-left:4px solid transparent;min-width:0}
+.menu-link:hover,.menu-toggle:hover{text-decoration:none;background-image:linear-gradient(rgba(var(--interactive-rgb),.16),rgba(var(--interactive-rgb),.16))}
+.menu-link .mn{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--blue-warm-vivid-10);color:var(--blue-warm-vivid-80)}
+[data-theme=dark] .menu-link .mn{background:var(--alt);color:#fff}
+.menu-item.on .menu-link{border-left-color:var(--interactive);font-weight:700;background:rgba(var(--interactive-rgb),.08)}
+.menu-item.on .mn{background:var(--blue-warm-vivid-70);color:#fff}
+.menu-toggle{flex:0 0 48px;border:0;background:transparent;color:var(--interactive);cursor:pointer;display:grid;place-items:center}
+.menu-toggle svg{width:14px;height:14px;transition:transform .2s}
+.menu-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+.menu-sub{background:var(--alt);border-bottom:1px solid var(--border);padding:4px 0}
+.menu-sub a{display:block;padding:7px 16px 7px 60px;font-size:13px;color:var(--color);line-height:1.4}
+.menu-sub a:hover{text-decoration:none;color:var(--interactive);background-image:linear-gradient(rgba(var(--interactive-rgb),.12),rgba(var(--interactive-rgb),.12))}
+.scrim{display:none}
+body.menu-collapsed .br-menu{display:none}
+@media (max-width:1199px){
+ .br-menu{position:fixed;left:0;top:0;height:100vh;z-index:60;transform:translateX(-105%);transition:transform .25s ease;box-shadow:var(--shadow-md)}
+ body.menu-collapsed .br-menu{display:block}
+ body.menu-open .br-menu{transform:none}
+ body.menu-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50}
+}
+/* ---------- conteúdo ---------- */
+.br-breadcrumb{font-size:var(--fs-down-01);color:var(--muted);margin-bottom:16px}
+.br-breadcrumb b{color:var(--color);font-weight:600}
+.cover{margin:0 0 24px}
+.cover h1{margin:0 0 8px;font-size:var(--fs-up-05);font-weight:300;color:var(--head);line-height:1.15}
+.cover p{margin:0;font-size:var(--fs-up-01);color:var(--muted)}
+/* ---------- acordeão (seções e fichas) ---------- */
+details.sec{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow-sm);margin-bottom:16px;min-width:0}
+details.sec>summary{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 32px;cursor:pointer;border-radius:var(--r-md)}
+details.sec[open]>summary{border-bottom:1px solid var(--border);border-radius:var(--r-md) var(--r-md) 0 0}
+details.sec>summary h2{margin:0;flex:1;min-width:0}
+details.sec>summary:hover,details.tcard>summary:hover{background-image:linear-gradient(rgba(var(--interactive-rgb),.08),rgba(var(--interactive-rgb),.08))}
+details.sec>summary::before,details.tcard>summary::before{content:none}
+.acc-ico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--interactive)}
+.acc-ico::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open]>summary>.acc-ico::before{transform:translateY(2px) rotate(-135deg)}
+.sec-body{padding:24px 32px}
+details.tcard>summary{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 20px;cursor:pointer;border-radius:var(--r-md)}
+details.tcard>summary header{flex:1;min-width:0}
+details.tcard>summary .acc-ico{width:32px;height:32px}
+details.tcard[open]>summary{border-bottom:1px solid var(--border);border-radius:var(--r-md) var(--r-md) 0 0}
+.tc-body{padding:4px 20px 16px}
+h2{margin:0 0 16px;font-size:var(--fs-up-03);font-weight:500;color:var(--head);display:flex;align-items:center;gap:12px;flex-wrap:wrap;line-height:1.25}
+h2 .num{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:var(--blue-warm-vivid-70);color:#fff;font-size:var(--fs-up-01);font-weight:600}
+[data-theme=dark] h2 .num{background:var(--blue-warm-20);color:var(--blue-warm-vivid-90)}
+h3{font-size:var(--fs-up-01);font-weight:600;color:var(--head);margin:28px 0 8px;line-height:1.35}
+p{margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;border-top:4px solid}
+.kpi b{display:block;font-size:var(--fs-up-04);font-weight:600;color:var(--interactive);line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.k1{border-top-color:var(--blue-warm-vivid-70)}.k2{border-top-color:var(--green-cool-vivid-50)}.k3{border-top-color:var(--blue-warm-vivid-50)}.k4{border-top-color:var(--blue-warm-vivid-80)}.k5{border-top-color:var(--orange-vivid-50)}.k6{border-top-color:var(--yellow-vivid-20)}
+/* ---------- br-table ---------- */
+.responsive{width:100%;overflow-x:auto;margin:8px 0}
+table.grid{width:100%;border-collapse:collapse;font-size:var(--fs-base)}
+table.grid th,table.grid td{border-bottom:1px solid var(--border);padding:12px 16px;text-align:left;vertical-align:top}
+table.grid thead th{background:var(--alt);font-weight:600;color:var(--head);border-bottom:2px solid var(--border)}
+table.grid th.r,table.grid th.c{white-space:nowrap}
+table.grid tbody tr:hover td{background-image:linear-gradient(rgba(var(--interactive-rgb),.06),rgba(var(--interactive-rgb),.06))}
+table.grid .r{text-align:right}table.grid .c{text-align:center}
+table.meta th{width:220px;color:var(--muted);font-weight:600;background:none!important}
+table.fontes td:first-child{min-width:180px}
+tr.grp td{background:var(--blue-warm-vivid-5);font-weight:700;color:var(--blue-warm-vivid-80)}
+[data-theme=dark] tr.grp td{background:var(--alt);color:#fff}
+ul.plain{list-style:none;margin:4px 0 0;padding:0}ul.plain li{margin:2px 0;white-space:nowrap}table.fontes td:nth-child(3){min-width:250px}
+.sub{font-size:12px;color:var(--muted);font-family:Consolas,Menlo,monospace}
+.card{display:inline-block;font-weight:700;font-family:Consolas,monospace;background:var(--alt);border-radius:var(--r-sm);padding:2px 8px}
+/* ---------- br-tag ---------- */
+.badge{display:inline-flex;align-items:center;min-height:22px;max-width:100%;font-size:var(--fs-down-01);font-weight:600;line-height:1.3;border-radius:100em;padding:2px 10px;background:var(--gray-10);color:var(--gray-80);vertical-align:middle}
+.badge.fact{background:var(--blue-warm-vivid-60);color:#fff}
+.badge.derived{background:var(--green-cool-vivid-50);color:#fff}
+.badge.rec{background:var(--yellow-vivid-20);color:var(--gray-80)}
+.badge.warn{background:var(--orange-vivid-50);color:#fff}
+.badge.alert{background:var(--red-vivid-50);color:#fff}
+.badge.calc{background:var(--blue-warm-vivid-10);color:var(--blue-warm-vivid-80)}
+.badge.o-pg,.badge.o-sql,.badge.o-dax,.badge.o-m{background:transparent;border:1px solid}
+.badge.o-pg{color:var(--blue-warm-vivid-70)}.badge.o-sql{color:var(--blue-warm-vivid-80)}.badge.o-dax{color:var(--green-cool-vivid-50)}.badge.o-m{color:var(--orange-vivid-50)}
+[data-theme=dark] .badge.o-pg,[data-theme=dark] .badge.o-sql,[data-theme=dark] .badge.o-dax,[data-theme=dark] .badge.o-m{color:#fff}
+/* ---------- br-message (info) ---------- */
+.legend{display:flex;border-radius:var(--r-sm);overflow:hidden;background:var(--blue-warm-vivid-5);margin-top:16px}
+.legend::before{content:"i";flex:0 0 48px;display:grid;place-items:center;background:var(--blue-warm-vivid-60);color:#fff;font:700 20px Georgia,serif}
+.legend p{padding:16px 20px;margin:0;color:var(--gray-80)}
+[data-theme=dark] .legend{background:var(--alt)}[data-theme=dark] .legend p{color:#fff}
+.diagram{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:16px;overflow:auto}
+.diagram svg{max-width:100%;min-width:640px;height:auto;display:block;margin:auto}
+/* ---------- collapse ---------- */
+details.box{border:1px solid var(--border);border-radius:var(--r-sm);margin:12px 0;background:var(--surface);min-width:0}
+details.box>summary{padding:12px 16px;cursor:pointer;font-weight:600;color:var(--interactive)}
+details.box[open]>summary{border-bottom:1px solid var(--border)}
+details.box>.responsive,details.box>pre{margin:0}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 12px 2px 2px;transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+pre.code{margin:8px 0 0;background:var(--code);color:var(--color);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px;overflow:auto;max-height:480px;font:12.5px/1.55 Consolas,"Cascadia Mono",Menlo,monospace;white-space:pre;tab-size:4;overflow-wrap:normal}
+pre.code code{background:none;padding:0;font:inherit}
+.tcard{border:1px solid var(--border);border-radius:var(--r-md);margin:12px 0;background:var(--surface);min-width:0}
+.tcard header{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.tcard header>div{display:flex;flex-wrap:wrap;gap:6px}
+.tcard h3{margin:0}
+.tcard h4{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.colgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px}
+.colgrid code{background:none;padding:4px 0;border-bottom:1px solid var(--border);border-radius:0;overflow-wrap:anywhere}
+.rels{margin:8px 0 2px}
+table.cols td:first-child code{background:none;padding:0;overflow-wrap:anywhere}
+table.cols details summary{cursor:pointer;color:var(--interactive);font-weight:600}
+/* ---------- medidas ---------- */
+.cat-sum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.catpill{display:inline-flex;align-items:center;gap:6px;min-height:32px;border-radius:100em;padding:4px 16px;font-weight:600;color:var(--ct,#fff);background:var(--c)}
+.catpill:hover{text-decoration:none;filter:brightness(1.08)}
+.c-neg{--c:var(--blue-warm-vivid-70)}.c-card{--c:var(--green-cool-vivid-50)}.c-cor{--c:var(--yellow-vivid-20);--ct:var(--gray-80)}.c-html{--c:var(--blue-warm-vivid-80)}.c-teste{--c:var(--orange-vivid-50)}
+[data-theme=dark] .c-html{--c:var(--blue-warm-vivid-30);--ct:var(--blue-warm-vivid-90)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:10px;flex:none}
+.toolbar{position:sticky;top:var(--hh);z-index:5;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;background:var(--surface);padding:12px 0;border-bottom:1px solid var(--border)}
+.toolbar input[type=search]{flex:1 1 260px;min-width:0;height:40px;border:1px solid var(--gray-40);border-radius:var(--r-sm);padding:0 16px;background:var(--surface);color:var(--color);font:var(--fs-up-01) var(--font-family-base)}
+.toolbar input[type=search]::placeholder{font-style:italic;color:var(--muted)}
+.toolbar label{display:inline-flex;align-items:center;gap:8px}
+.toolbar input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue-warm-vivid-70)}
+.mcat h3{display:flex;align-items:center;margin-top:28px}
+.mcat>p{margin:0 0 8px;font-size:13px}
+details.measure{border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--r-sm);margin:8px 0;background:var(--surface);min-width:0}
+details.measure>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 16px;cursor:pointer;color:var(--interactive)}
+.mname{font-weight:600;color:var(--head);min-width:0}.mmeta{margin-left:auto;font-size:12px;color:var(--muted)}
+.mbody{padding:4px 16px 16px;border-top:1px solid var(--border)}
+.mbody dl{display:grid;grid-template-columns:180px minmax(0,1fr);gap:6px 16px;margin:12px 0 4px}
+.mbody dt{color:var(--muted);font-weight:600}.mbody dd{margin:0;min-width:0}
+.chip{display:inline-block;background:var(--alt);border-radius:100em;padding:0 10px;margin:2px 4px 2px 0;font-size:13px}
+:target{animation:hl 1.6s ease-out}@keyframes hl{0%{box-shadow:0 0 0 4px var(--gold-vivid-20)}100%{box-shadow:0 0 0 0 transparent}}
+ul.fix li{margin:6px 0}
+.hidden{display:none!important}
+/* ---------- br-footer ---------- */
+.br-footer{background:var(--blue-warm-vivid-90);color:#fff;padding:32px 0;position:relative;z-index:25}
+[data-theme=dark] .br-footer{background:#04122a}
+.br-footer .in{padding:0 32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:13px}
+.br-footer b{font-weight:600}.br-footer span{opacity:.85}
+/* ---------- responsivo ---------- */
+@media (max-width:760px){
+ .br-header .in{padding:0 12px;gap:8px}
+ .br-header .hsub{display:none}
+ .br-header .ttl{font-size:var(--fs-up-01)}
+ .br-header .lbl{display:none}
+ .br-header .actions .br-button{width:40px;padding:0}
+ main{padding:16px 12px 48px}
+ details.sec>summary{padding:12px 8px 12px 16px;gap:8px}.sec-body{padding:16px}
+ details.tcard>summary{padding:8px 4px 8px 12px}.tc-body{padding:4px 12px 12px}
+ .cover h1{font-size:var(--fs-up-03)}.cover p{font-size:var(--fs-base)}
+ h2{font-size:var(--fs-up-02)}h2 .num{min-width:30px;height:30px;font-size:var(--fs-base)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px}.kpi b{font-size:var(--fs-up-03)}
+ table.meta th,table.meta td{display:block;width:auto;border:0;padding:4px 0}table.meta tr{display:block;border-bottom:1px solid var(--border);padding:8px 0}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+ table.stack tr{border:1px solid var(--border);border-radius:var(--r-md);margin:0 0 12px;padding:6px 0;background:var(--surface)}
+ table.stack td{border:0;padding:6px 14px;text-align:left!important;min-width:0!important}
+ table.stack td::before{content:attr(data-label);display:block;font-weight:600;color:var(--muted);font-size:11.662px;text-transform:uppercase;letter-spacing:.04em;line-height:1.6}
+ table.stack td:empty{display:none}
+ ul.plain li{white-space:normal}
+ table.stack tr.grp{border:0;background:none;padding:0}
+ table.stack tr.grp td{display:block;border-radius:var(--r-sm);padding:8px 12px}table.stack tr.grp td::before{content:none}
+ table.stack tbody tr:hover td{background-image:none}
+
+ .mbody dl{grid-template-columns:1fr;gap:2px}.mbody dd{margin-bottom:8px}
+ .mmeta{margin-left:0;flex-basis:100%;padding-left:21px}
+ .br-footer .in{padding:0 16px}
+}
+@media print{.br-header,.br-menu,.toolbar,.br-footer,.scrim{display:none!important}.layout{display:block}main{padding:0;max-width:none}details.sec,.tcard{box-shadow:none;break-inside:auto}.acc-ico{display:none}body{background:#fff}pre.code{max-height:none;white-space:pre-wrap}}
+/* ---------- extensões do gerador ---------- */
+.k7{border-top-color:var(--blue-warm-vivid-30)}
+.k8{border-top-color:var(--gray-40)}
+.flag{display:inline-block;font-size:11.5px;line-height:1.5;border:1px solid var(--border);border-radius:100em;padding:0 8px;margin:1px 4px 1px 0;color:var(--muted);white-space:nowrap}
+.flag.key{border-color:var(--blue-warm-vivid-70);color:var(--blue-warm-vivid-70)}
+.flag.use{border-color:var(--green-cool-vivid-50);color:var(--green-cool-vivid-50)}
+[data-theme=dark] .flag.key,[data-theme=dark] .flag.use{color:#fff}
+.hier{margin:8px 0 2px}
+.chip.ms{background:var(--green-cool-vivid-5)}
+.chip.col{background:var(--blue-warm-vivid-5)}
+.chip.miss{background:var(--yellow-vivid-5)}
+[data-theme=dark] .chip.ms,[data-theme=dark] .chip.col,[data-theme=dark] .chip.miss{background:var(--alt)}
+[data-theme=dark] .chip.ms{box-shadow:inset 3px 0 0 var(--green-cool-vivid-50)}
+[data-theme=dark] .chip.col{box-shadow:inset 3px 0 0 var(--blue-warm-vivid-30)}
+.chip .tn{color:var(--muted)}
+.vt{font-weight:600;color:var(--head)}
+.vn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--blue-warm-vivid-10);color:var(--blue-warm-vivid-80);font-size:12px;font-weight:700}
+.vn.deco{background:var(--gray-10);color:var(--gray-60)}
+[data-theme=dark] .vn{background:var(--alt);color:#fff}
+.pgmap{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:12px;margin:8px 0 12px;overflow:auto}
+.pgmap svg{display:block;max-width:100%;height:auto;margin:auto}
+.diagram a{cursor:pointer}
+.diagram a:hover rect{fill:#d4e5ff}
+.note{font-size:13px}
+/* ---------- camada de leitura simples ---------- */
+h2 .h2s{flex-basis:100%;margin:-10px 0 0 48px;font-size:var(--fs-base);font-weight:400;color:var(--muted);line-height:1.4}
+h3.first{margin-top:0}
+.intro{border-left:4px solid var(--blue-warm-vivid-70);background:var(--blue-warm-vivid-5);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 20px;margin:0 0 20px}
+.intro b.lab{display:block;font-size:var(--fs-down-01);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-warm-vivid-70);margin-bottom:4px}
+.intro p{margin:0 0 8px;font-size:var(--fs-up-01);line-height:1.6;color:var(--gray-80);max-width:90ch}
+.intro p:last-child{margin:0}
+[data-theme=dark] .intro{background:var(--alt);border-left-color:var(--blue-warm-20)}
+[data-theme=dark] .intro p{color:#fff}
+[data-theme=dark] .intro b.lab{color:var(--blue-warm-20)}
+.lead p{font-size:var(--fs-up-01);line-height:1.7;max-width:90ch;margin:0 0 10px}
+.lead{margin-bottom:20px}
+a.term{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
+a.term:hover{color:var(--interactive);text-decoration-style:solid}
+.sug{font-style:italic;color:var(--muted)}
+.sug::before{content:"≈ ";font-style:normal;font-weight:700;color:var(--blue-warm-vivid-50)}
+[data-theme=dark] .sug::before{color:var(--blue-warm-vivid-30)}
+.badge.info{background:var(--blue-warm-vivid-10);color:var(--blue-warm-vivid-80)}
+[data-theme=dark] .badge.info{background:var(--blue-warm-20);color:var(--blue-warm-vivid-90)}
+ul.attn{list-style:none;padding:0;margin:4px 0 8px}
+ul.attn li{display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);line-height:1.55}
+ul.attn li:last-child{border-bottom:0}
+ul.attn li>.badge{flex:0 0 112px;justify-content:center;margin-top:1px}
+ul.attn b{color:var(--head)}
+.tsum{margin:12px 0 6px;line-height:1.6}
+.rsent{font-size:13px;line-height:1.5}
+.mdesc{flex-basis:100%;padding-left:21px;font-size:13px;color:var(--muted);font-weight:400}
+.mread{font-size:var(--fs-up-01);line-height:1.55;color:var(--color)}
+.flabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 0}
+dl.gloss-old{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);margin:0}
+dl.gloss-old dt,dl.gloss-old dd{margin:0;padding:12px 16px;border-bottom:1px solid var(--border);line-height:1.55}
+dl.gloss-old dt{font-weight:600;color:var(--head)}
+dl.gloss-old dd{font-size:var(--fs-up-01)}
+@media (max-width:760px){
+ h2 .h2s{margin:-6px 0 0 42px;font-size:13px}
+ ul.attn li{flex-direction:column;gap:6px}
+ ul.attn li>.badge{flex:none}
+ dl.gloss-old{grid-template-columns:1fr}
+ dl.gloss-old dt{border:0;padding-bottom:0}
+ .intro p,.lead p{font-size:var(--fs-base)}
+ .mdesc{padding-left:0}
+}
+@media print{.intro{break-inside:avoid}}
+
+/* ---------- fundo branco (padrão DS gov.br) ---------- */
+[data-theme=light]{--page:#fff;--color-rgb:51,51,51}
+[data-theme=dark]{--color-rgb:255,255,255}
+/* ---------- br-table (Design System gov.br 3.7) ---------- */
+.br-table{--table-padding:24px;--table-row-small:8px;--table-row-medium:16px;--table-row-large:24px;--table-row-size:var(--table-row-medium);margin:8px 0 20px;background:var(--surface);min-width:0}
+.br-table.small{--table-row-size:var(--table-row-small)}
+.br-table.large{--table-row-size:var(--table-row-large)}
+.br-table caption{opacity:0;position:absolute;z-index:-1}
+.br-table .responsive{overflow:auto;margin:0}
+.br-table .table-header{position:relative}
+.br-table .top-bar{display:flex;align-items:center;padding:8px 16px 8px var(--table-padding)}
+.br-table .top-bar .table-title{flex-grow:1;color:var(--color);font-size:var(--fs-up-01);font-weight:600}
+.br-table table{border-collapse:collapse;width:100%}
+.br-table th,.br-table td{color:var(--color);font-size:var(--fs-base);font-weight:500;padding:var(--table-row-size) var(--table-padding);text-align:left;vertical-align:top}
+.br-table th{background-color:var(--alt);font-weight:600}
+.br-table tbody th,.br-table tbody td{border-bottom:1px solid var(--border)}
+.br-table tr:hover td{background-image:linear-gradient(rgba(var(--color-rgb),.16),rgba(var(--color-rgb),.16))}
+.br-table .r{text-align:right}.br-table .c{text-align:center}
+.br-table th.r,.br-table th.c{white-space:nowrap}
+.br-table tr.grp td{background:var(--blue-warm-vivid-5);font-weight:700;color:var(--blue-warm-vivid-80)}
+[data-theme=dark] .br-table tr.grp td{background:var(--alt);color:#fff}
+.br-table code{white-space:nowrap}
+.br-table td b{font-weight:700}
+details.box>.br-table{margin:0}
+.br-table.meta th{width:240px;vertical-align:top}
+.br-table.guide td:first-child{white-space:nowrap;font-weight:600}
+.br-table.dict{--table-padding:16px}
+.br-table.dict td:first-child{min-width:200px}
+.br-table.dict td:first-child code{background:none;padding:0;white-space:normal;overflow-wrap:anywhere}
+.br-table.dict td.ty{white-space:nowrap;color:var(--muted)}
+.br-table.vis{--table-padding:16px}
+.br-table.vis td:first-child{width:44px}
+.br-table.vis td:nth-child(2){min-width:170px}
+.br-table.vis td.vtit{min-width:180px;font-weight:600;color:var(--head)}
+.br-table.rel{--table-padding:16px}
+.br-table.rel td:nth-child(2){min-width:130px}
+.br-table.rel td:nth-child(4){min-width:150px}
+.br-table.rel td:last-child{min-width:240px}
+.br-table.rel .badge{white-space:nowrap}
+.br-table.fontes{--table-padding:16px}
+.br-table.fontes td:first-child{min-width:180px}
+.br-table.fontes td:nth-child(4) a{color:var(--interactive)}
+.br-table.depara{--table-padding:16px}
+.br-table.depara td.tg{min-width:180px;background:var(--surface);border-right:1px solid var(--border)}
+.br-table.depara td.ar,.br-table.depara th.ar{width:32px;padding-left:4px;padding-right:4px}
+.br-table.depara .arr{color:var(--interactive);font-weight:700;font-size:var(--fs-up-01)}
+.br-table.depara tr:target td{animation:hl 1.6s ease-out}
+.br-table.gloss td:first-child{width:260px;color:var(--head)}
+.br-table.gloss td:last-child{font-size:var(--fs-up-01)}
+.br-table.gloss tr:target td{background:var(--yellow-vivid-5)}
+@media (max-width:760px){.br-table{--table-padding:12px}.br-table.meta th{width:auto}}
+.br-table.depara td:nth-child(2){min-width:170px}
+.br-table.depara tr[id] td:nth-child(2),.br-table.depara tr:not([id]) td:nth-child(1){min-width:170px}
+.br-table.depara code{white-space:normal;overflow-wrap:anywhere}
+.br-table.meta th{width:340px}
+.br-table.meta tbody th{background:var(--surface)}
+.br-table.meta th .fexp{display:block;margin-top:4px;font-size:12.5px;font-weight:400;line-height:1.45;color:var(--muted)}
+.br-table.meta td{vertical-align:top}
+</style>
+</head>
+<body>
+<header class="br-header" id="hdr"><div class="in">
+<button class="br-button circle" id="menuBtn" type="button" aria-label="Abrir/recolher menu" aria-controls="menu" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="titles"><div class="ttl">Modelo semântico · exemplo-obras-municipais</div><div class="hsub">Power BI · Dicionário de dados, linhagem, catálogo de medidas e relatório</div></div>
+<span class="sp"></span>
+<div class="actions">
+<button class="br-button" id="expand" type="button" title="Expandir/recolher todas as seções e fichas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Expandir seções</span></button>
+<button class="br-button primary" id="theme" type="button" title="Alternar tema claro/escuro"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg><span class="lbl">Tema escuro</span></button>
+</div></div></header>
+<div class="layout">
+<nav class="br-menu" id="menu" aria-label="Sumário">
+<div class="menu-head"><b>Sumário</b><button class="br-button circle" id="menuClose" type="button" aria-label="Recolher menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="menu-item"><a href="#visao" class="menu-link"><span class="mn">1</span>Visão geral</a></div><div class="menu-item has-sub"><a href="#fontes" class="menu-link"><span class="mn">2</span>Fontes e linhagem</a><button type="button" class="menu-toggle" aria-expanded="false" aria-label="Expandir Fontes e linhagem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="menu-sub" hidden><a href="#origens">Origem das tabelas</a><a href="#depara">Tratamentos (de → para)</a></div><div class="menu-item has-sub"><a href="#relac" class="menu-link"><span class="mn">3</span>Modelo e relacionamentos</a><button type="button" class="menu-toggle" aria-expanded="false" aria-label="Expandir Modelo e relacionamentos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="menu-sub" hidden><a href="#diagrama">Diagrama do modelo</a><a href="#rel-modelo">Relacionamentos</a><a href="#rel-auto">Tabelas automáticas de data</a><a href="#rls">Segurança (RLS)</a></div><div class="menu-item has-sub"><a href="#tabelas" class="menu-link"><span class="mn">4</span>Dicionário de dados</a><button type="button" class="menu-toggle" aria-expanded="false" aria-label="Expandir Dicionário de dados"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="menu-sub" hidden><a href="#tb-municipios">Municípios</a><a href="#tb-programas">Programas</a><a href="#tb-obras">Obras</a><a href="#tb-pagamentos">Pagamentos</a><a href="#tb-calendario">Calendário</a><a href="#tb-controle-de-atualizacao">Controle de Atualização</a><a href="#tb-medidas">Medidas</a></div><div class="menu-item has-sub"><a href="#medidas" class="menu-link"><span class="mn">5</span>Catálogo de medidas</a><button type="button" class="menu-toggle" aria-expanded="false" aria-label="Expandir Catálogo de medidas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="menu-sub" hidden><a href="#cat-neg">Negócio (7)</a><a href="#cat-card">Formatação para card (2)</a><a href="#cat-cor">Formatação condicional (1)</a><a href="#cat-html">Visual HTML (1)</a><a href="#cat-teste">Teste / diagnóstico (1)</a></div><div class="menu-item has-sub"><a href="#paginas" class="menu-link"><span class="mn">6</span>Páginas e visuais</a><button type="button" class="menu-toggle" aria-expanded="false" aria-label="Expandir Páginas e visuais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="menu-sub" hidden><a href="#pg-visao-geral">Visão geral</a><a href="#pg-obras-em-detalhe">Obras em detalhe</a><a href="#pg-dica-obra">Dica - Obra</a></div><div class="menu-item"><a href="#glossario" class="menu-link"><span class="mn">7</span>Glossário</a></div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main>
+<div class="br-breadcrumb">Documentação técnica &rsaquo; Power BI &rsaquo; <b>exemplo-obras-municipais</b></div>
+<div class="cover"><h1>Documentação do modelo semântico</h1><p>Como o painel exemplo-obras-municipais foi construído: de onde vêm os dados, como as tabelas se ligam, o que significa cada campo e como cada indicador é calculado, além do conteúdo de cada página do relatório. Cada seção começa com um resumo em linguagem simples, seguido do detalhamento técnico. Gerado em 07/12/2026 09:45:53.</p></div>
+<details class="sec" id="visao" open><summary><h2><span class="num">1</span>Visão geral<span class="h2s">o modelo em poucas palavras</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<h3 class="first">Guia de leitura</h3>
+<div class="br-table guide"><div class="responsive"><table><thead><tr><th scope="col">Seção</th><th scope="col">Responde a</th><th scope="col">Indicada para</th></tr></thead><tbody>
+<tr><td><a href="#visao">1. Visão geral</a></td><td>O que é o modelo e seus números gerais</td><td>Todos</td></tr>
+<tr><td><a href="#fontes">2. Fontes e linhagem</a></td><td>De onde vêm os dados e que tratamentos recebem</td><td>Gestão e engenharia de dados</td></tr>
+<tr><td><a href="#relac">3. Modelo e relacionamentos</a></td><td>Como as tabelas se ligam e quem pode ver o quê</td><td>Analistas e desenvolvedores de BI</td></tr>
+<tr><td><a href="#tabelas">4. Dicionário de dados</a></td><td>O que cada tabela e cada coluna guarda</td><td>Analistas e áreas de negócio</td></tr>
+<tr><td><a href="#medidas">5. Catálogo de medidas</a></td><td>O que cada indicador calcula (em texto) e a fórmula exata</td><td>Áreas de negócio e desenvolvedores</td></tr>
+<tr><td><a href="#paginas">6. Páginas e visuais</a></td><td>O que aparece em cada tela do relatório e de onde vem</td><td>Usuários do relatório e homologação</td></tr>
+<tr><td><a href="#glossario">7. Glossário</a></td><td>Explicação dos termos técnicos usados</td><td>Quem não é da área de dados</td></tr>
+</tbody></table></div></div>
+<h3>Resumo</h3>
+<div class="lead"><p>O modelo <b>exemplo-obras-municipais</b> reúne <b>6 tabelas de dados</b>, lidas de PostgreSQL (banco obras), das quais uma é criada dentro do próprio Power BI. Os dados são <b>copiados para o Power BI</b> a cada atualização; o relatório não consulta a fonte em tempo real (<a href="#gl-import" class="term" title="Os dados são copiados para dentro do Power BI a cada atualização. O relatório não consulta a fonte em tempo real.">modo Import</a>).</p><p>Sobre esses dados, o modelo calcula <b>12 indicadores</b> (<a href="#gl-medida" class="term" title="Fórmula que calcula um indicador (soma, contagem, percentual…) no momento em que o relatório é usado, respeitando os filtros selecionados.">medidas</a>): 7 de negócio, 2 de formatação para card, 1 de formatação condicional, 1 de visual HTML, 1 de teste / diagnóstico. As tabelas se ligam por <b>6 <a href="#gl-rel" class="term" title="Ligação entre duas tabelas por uma coluna em comum (a chave). É o que permite cruzar as informações das duas.">relacionamentos</a></b>.</p><p>O relatório tem <b>3 páginas</b> (1 oculta) com <b>10 visuais</b> de dados — gráficos, tabelas, cartões e filtros. Há <b>1 perfil de acesso</b> (<a href="#gl-rls" class="term" title="Regras que limitam quais linhas cada perfil de usuário pode ver no relatório.">RLS</a>) que limitam quais dados cada grupo de usuários vê.</p></div>
+<div class="kpis">
+<div class="kpi k1"><b>7</b><span>tabelas</span></div>
+<div class="kpi k2"><b>12</b><span>medidas (indicadores calculados)</span></div>
+<div class="kpi k3"><b>29</b><span>colunas (1 calculadas)</span></div>
+<div class="kpi k4"><b>6</b><span>relacionamentos entre tabelas</span></div>
+<div class="kpi k5"><b>0</b><span>tabelas automáticas de data</span></div>
+<div class="kpi k6"><b>1</b><span>perfis de acesso (RLS)</span></div>
+<div class="kpi k7"><b>3</b><span>páginas do relatório</span></div>
+<div class="kpi k8"><b>10</b><span>visuais de dados</span></div>
+</div>
+<h3>Ficha técnica</h3>
+<div class="br-table meta"><div class="responsive"><table><thead><tr><th scope="col">Item</th><th scope="col">Valor</th></tr></thead><tbody>
+<tr><th scope="row">Arquivo<span class="fexp">Nome do arquivo usado para gerar este documento.</span></th><td>exemplo-obras-municipais.pbit</td></tr>
+<tr><th scope="row">Modelo<span class="fexp">Nome do modelo semântico: o conjunto de tabelas, ligações e cálculos por trás do relatório.</span></th><td>exemplo-obras-municipais</td></tr>
+<tr><th scope="row">Fontes de dados<span class="fexp">Sistemas de onde os dados são lidos: tipo de conexão, banco de dados e servidor.</span></th><td>PostgreSQL · banco <code>obras</code> · servidor <code>db-obras.exemplo.local:5432</code> <span class="muted">(parâmetro Servidor)</span></td></tr>
+<tr><th scope="row"><a href="#gl-param" class="term" title="Valor configurável usado pelas consultas, como o endereço do servidor ou o nome do banco.">Parâmetros</a> do Power Query<span class="fexp">Valores configuráveis usados pelas consultas (ex.: endereço do servidor), como estavam quando o arquivo foi exportado.</span></th><td><code>Servidor</code> = db-obras.exemplo.local:5432</td></tr>
+<tr><th scope="row">Modo de armazenamento<span class="fexp">Import: os dados são copiados para o Power BI a cada atualização. DirectQuery: o relatório consulta a fonte a cada clique.</span></th><td>Import (todas as tabelas)</td></tr>
+<tr><th scope="row">Páginas e visuais do relatório<span class="fexp">Quantidade de telas do relatório e de elementos que exibem dados. Decorativos são textos, imagens, formas e botões.</span></th><td>3 páginas (1 oculta) · 10 visuais de dados + 1 decorativo(s)/navegação — ver <a href="#paginas">seção 6</a></td></tr>
+<tr><th scope="row">Tema do relatório<span class="fexp">Conjunto de cores, fontes e estilos aplicado a todos os visuais do relatório.</span></th><td>Tema Exemplo Obras <span class="muted">(tema personalizado, aplicado sobre o tema base CY24SU10)</span><div class="muted note">Arquivo interno do tema: <code>Tema_Exemplo_Obras4815162342108.json</code></div></td></tr>
+<tr><th scope="row">Visuais personalizados<span class="fexp">Visuais instalados à parte, fora dos nativos do Power BI. Podem ser bloqueados pela administração do Power BI do órgão.</span></th><td>Html Content (personalizado)</td></tr>
+<tr><th scope="row">Descrições preenchidas<span class="fexp">Quantos itens têm a descrição oficial preenchida no Power BI (preenchidos/total). Quanto maior, mais completo fica este documento.</span></th><td>tabelas 3/7 · colunas 1/29 · medidas 2/12</td></tr>
+<tr><th scope="row">Nível de compatibilidade<span class="fexp">Versão do formato interno do modelo, usada por ferramentas técnicas de publicação. A cultura é o idioma e a região que definem os formatos de data e número.</span></th><td>1567 · cultura pt-BR</td></tr>
+<tr><th scope="row">Versão do Power BI Desktop<span class="fexp">Versão do programa que salvou o arquivo pela última vez.</span></th><td>2.148.0.0 (exemplo)</td></tr>
+<tr><th scope="row">Geração<span class="fexp">Quando este documento foi gerado. Não indica a data dos dados nem da última atualização do painel.</span></th><td>07/12/2026 09:45:53, com o Hipermodelo 1.0.0, a partir do arquivo exemplo-obras-municipais.pbit</td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="sec" id="fontes"><summary><h2><span class="num">2</span>Fontes e linhagem<span class="h2s">de onde vêm os dados</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p>Esta seção mostra <b>de onde vem cada tabela</b> (banco de dados, planilha, consulta SQL ou cálculo dentro do Power BI) e <b>que tratamentos</b> ela recebe antes de chegar ao relatório. Esse caminho da fonte até o relatório é chamado de <i>linhagem</i>.</p><p>Neste modelo, os dados são <b>copiados para o Power BI</b> a cada atualização; o relatório não consulta a fonte em tempo real. Os tratamentos aparecem em formato <b>de → para</b> na <a href="#depara">tabela 2.2</a>: o que era na origem e como ficou no modelo.</p></div>
+<h3 id="origens">2.1 Origem das tabelas</h3>
+<p class="muted">A coluna <b>Tratamentos</b> resume as etapas de <a href="#gl-pq" class="term" title="Etapa de preparação dos dados: conecta-se à fonte, filtra, renomeia e ajusta tipos antes de carregar as tabelas. A linguagem dessa etapa se chama M.">Power Query</a> aplicadas a cada tabela; para tabelas calculadas, mostra de quais tabelas elas derivam. A coluna <b>Medidas</b> indica quantas medidas leem dados da tabela.</p>
+<div class="br-table fontes"><div class="responsive"><table><thead><tr><th scope="col">Tabela</th><th scope="col">De onde vem</th><th scope="col">Tratamentos</th><th scope="col" class="r">Colunas</th><th scope="col" class="r" title="Quantidade de medidas que leem dados da tabela">Medidas</th></tr></thead><tbody>
+<tr class="grp"><td colspan="5">Importadas do PostgreSQL · 3</td></tr>
+<tr><td><a href="#tb-municipios" class="tref">Municípios</a></td><td>PostgreSQL · cadastro.municipio</td><td><a href="#tr-tb-municipios">Transformação de valores</a></td><td class="r">5</td><td class="r">0</td></tr>
+<tr><td><a href="#tb-programas" class="tref">Programas</a></td><td>PostgreSQL · cadastro.programa</td><td><span class="muted">—</span></td><td class="r">4</td><td class="r">0</td></tr>
+<tr><td><a href="#tb-obras" class="tref">Obras</a></td><td>PostgreSQL · obras.obra</td><td><a href="#tr-tb-obras">Renomeação (2)<br>Alteração de tipo (3)<br>Filtro de linhas<br>Substituição de valores<br>Remoção de coluna (2)</a></td><td class="r">10</td><td class="r">5</td></tr>
+<tr class="grp"><td colspan="5">Consulta nativa (SQL) · 1</td></tr>
+<tr><td><a href="#tb-pagamentos" class="tref">Pagamentos</a></td><td>PostgreSQL · consulta nativa (SQL)</td><td>Consulta SQL nativa (ver ficha)</td><td class="r">5</td><td class="r">2</td></tr>
+<tr class="grp"><td colspan="5">Tabelas calculadas (DAX) · 2</td></tr>
+<tr><td><a href="#tb-calendario" class="tref">Calendário</a></td><td>Tabela calculada (DAX)</td><td>Derivada de: <a href="#tb-obras" class="tref">Obras</a></td><td class="r">4</td><td class="r">1</td></tr>
+<tr><td><a href="#tb-medidas" class="tref">Medidas</a></td><td>Tabela calculada (DAX)</td><td><span class="muted">Tabela de medidas</span></td><td class="r">0</td><td class="r">0</td></tr>
+<tr class="grp"><td colspan="5">Geradas em Power Query (M) · 1</td></tr>
+<tr><td><a href="#tb-controle-de-atualizacao" class="tref">Controle de Atualização</a></td><td>Power Query (M) · tabela gerada</td><td><span class="muted">—</span></td><td class="r">1</td><td class="r">0</td></tr>
+</tbody></table></div></div>
+<h3 id="depara">2.2 Tratamentos no Power Query (de → para)</h3>
+<p class="muted">Cada linha é uma etapa de preparação, na ordem em que acontece. <b>De</b> mostra a situação na origem; <b>Para</b>, como o dado chega ao modelo.</p>
+<div class="br-table small depara"><div class="responsive"><table><thead><tr><th scope="col">Tabela</th><th scope="col">Tratamento</th><th scope="col">De</th><th scope="col" class="c ar"></th><th scope="col">Para</th></tr></thead><tbody>
+<tr id="tr-tb-municipios"><td class="tg" rowspan="1"><a href="#tb-municipios" class="tref">Municípios</a></td><td>Transformação de valores</td><td><code>nm_municipio</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td>iniciais em maiúsculas</td></tr>
+<tr id="tr-tb-obras"><td class="tg" rowspan="9"><a href="#tb-obras" class="tref">Obras</a></td><td>Renomeação</td><td><code>situacao</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td><code>st_obra</code></td></tr>
+<tr><td>Renomeação</td><td><code>valor</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td><code>vl_contratado</code></td></tr>
+<tr><td>Alteração de tipo</td><td><code>dt_inicio</code> <span class="muted">(tipo da origem)</span></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td>Data</td></tr>
+<tr><td>Alteração de tipo</td><td><code>dt_previsao_fim</code> <span class="muted">(tipo da origem)</span></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td>Data</td></tr>
+<tr><td>Alteração de tipo</td><td><code>vl_contratado</code> <span class="muted">(tipo da origem)</span></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td>Decimal fixo (moeda)</td></tr>
+<tr><td>Filtro de linhas</td><td>todas as linhas</td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td>apenas onde <code>[st_obra] &lt;&gt; &quot;CANCELADA&quot;</code></td></tr>
+<tr><td>Substituição de valores</td><td><code>EM_EXECUCAO</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td><code>Em execução</code> <span class="muted">em st_obra</span></td></tr>
+<tr><td>Remoção de coluna</td><td><code>usuario_cadastro</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td><span class="muted">removida</span></td></tr>
+<tr><td>Remoção de coluna</td><td><code>dh_ultima_alteracao</code></td><td class="c ar"><span class="arr" aria-hidden="true">→</span></td><td><span class="muted">removida</span></td></tr>
+</tbody></table></div></div>
+
+<h3>2.3 <a href="#gl-param" class="term" title="Valor configurável usado pelas consultas, como o endereço do servidor ou o nome do banco.">Parâmetros</a> e consultas auxiliares</h3>
+<p class="muted">Valores e consultas usados na preparação dos dados que não viram tabelas no modelo.</p>
+<div class="br-table"><div class="responsive"><table><thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Valor / expressão</th></tr></thead><tbody>
+<tr><td><code>Servidor</code></td><td>Parâmetro · Text</td><td>db-obras.exemplo.local:5432</td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="sec" id="relac"><summary><h2><span class="num">3</span>Modelo e relacionamentos<span class="h2s">como as tabelas se ligam</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p>As tabelas do modelo se conectam por <a href="#gl-rel" class="term" title="Ligação entre duas tabelas por uma coluna em comum (a chave). É o que permite cruzar as informações das duas.">relacionamentos</a>: uma coluna em comum (a <a href="#gl-chave" class="term" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</a>) liga, por exemplo, cada obra ao seu município. É isso que permite que um filtro escolhido no relatório afete todas as tabelas relacionadas.</p><p>Em geral, há tabelas de cadastro (<a href="#gl-dim" class="term" title="Tabela de cadastro que descreve itens (ex.: programas, municípios). É usada para filtrar e agrupar os fatos.">dimensões</a>) e tabelas de registros (<a href="#gl-fato" class="term" title="Tabela que registra acontecimentos ou movimentos (ex.: obras, pagamentos). Costuma ter muitas linhas que apontam para os cadastros.">fatos</a>). O filtro “escorre” do cadastro para os registros.</p></div>
+<h3 id="diagrama">3.1 Diagrama do modelo</h3>
+<p class="muted">Cada caixa é uma tabela e cada linha é uma ligação. A seta mostra o sentido do filtro: ao filtrar a tabela de onde a linha sai, a tabela apontada é filtrada junto (lado 1 → lado N). Linha tracejada = ligação desativada; seta dupla = filtro nos dois sentidos; rótulo vermelho = ligação que merece atenção. Clique numa tabela para abrir a ficha. Tabelas sem ligação (omitidas): <a href="#tb-controle-de-atualizacao" class="tref">Controle de Atualização</a>, <a href="#tb-medidas" class="tref">Medidas</a>.</p>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 346" width="100%" style="max-width:404px;font-family:Rawline,Raleway,Arial,sans-serif" role="img" aria-label="Diagrama de relacionamentos do modelo"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0L0,5L10,10z" fill="#888"/></marker></defs><path d="M72.5,58.0 C72.5,97.0 177.0,97.0 177.0,136.0" fill="none" stroke="#888" stroke-width="1" marker-end="url(#ah)"><title>Municípios[id_municipio] → Obras[id_municipio] · N:1</title></path><path d="M202.0,58.0 C202.0,97.0 192.8,97.0 192.8,136.0" fill="none" stroke="#888" stroke-width="1" marker-end="url(#ah)"><title>Programas[id_programa] → Obras[id_programa] · N:1</title></path><path d="M192.8,170.0 C192.8,209.0 261.0,209.0 261.0,248.0" fill="none" stroke="#888" stroke-width="1" marker-end="url(#ah)"><title>Obras[id_obra] → Pagamentos[id_obra] · N:1</title></path><path d="M331.5,58.0 C331.5,153.0 285.3,153.0 285.3,248.0" fill="none" stroke="#888" stroke-width="1" marker-end="url(#ah)"><title>Calendário[Data] → Pagamentos[dt_pagamento] · N:1</title></path><path d="M355.8,58.0 C355.8,153.0 309.5,153.0 309.5,248.0" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ah)"><title>Calendário[Data] → Pagamentos[dt_empenho] · N:1 · inativo</title></path><path d="M307.3,58.0 C307.3,97.0 208.5,97.0 208.5,136.0" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ah)"><title>Calendário[Data] → Obras[dt_inicio] · N:1 · inativo</title></path><rect x="110.9" y="89.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="124.8" y="101.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><rect x="183.5" y="89.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="197.4" y="101.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><rect x="213.0" y="201.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="226.9" y="213.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><rect x="294.5" y="145.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="308.4" y="157.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><rect x="318.7" y="145.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="332.6" y="157.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><rect x="244.0" y="89.0" width="27.8" height="16" rx="3" fill="#fff" fill-opacity=".85"/><text x="257.9" y="101.0" text-anchor="middle" font-size="11" fill="#333">N:1</text><a href="#tb-municipios"><g><title>Municípios</title><rect x="24.0" y="24.0" width="97" height="34" rx="3" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="72.5" y="45.0" text-anchor="middle" font-size="12.5" fill="#071D41">Municípios</text></g></a><a href="#tb-programas"><g><title>Programas</title><rect x="157.0" y="24.0" width="90" height="34" rx="3" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="202.0" y="45.0" text-anchor="middle" font-size="12.5" fill="#071D41">Programas</text></g></a><a href="#tb-obras"><g><title>Obras</title><rect x="161.3" y="136.0" width="63" height="34" rx="3" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="192.8" y="157.0" text-anchor="middle" font-size="12.5" fill="#071D41">Obras</text></g></a><a href="#tb-pagamentos"><g><title>Pagamentos</title><rect x="236.8" y="248.0" width="97" height="34" rx="3" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="285.3" y="269.0" text-anchor="middle" font-size="12.5" fill="#071D41">Pagamentos</text></g></a><a href="#tb-calendario"><g><title>Calendário</title><rect x="283.0" y="24.0" width="97" height="34" rx="3" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="331.5" y="45.0" text-anchor="middle" font-size="12.5" fill="#071D41">Calendário</text></g></a></svg></div>
+<h3 id="rel-modelo">3.2 Relacionamentos entre tabelas · 6</h3>
+<p class="muted">A coluna <a href="#gl-card" class="term" title="Quantos registros de cada lado se correspondem: N:1 (muitos para um), 1:1 (um para um) ou N:N (muitos para muitos).">Tipo de ligação</a> indica quantos registros de cada lado se correspondem; a última coluna traduz cada ligação em uma frase.</p>
+<div class="br-table rel"><div class="responsive"><table><thead><tr><th scope="col">De (lado “muitos”)</th><th scope="col" class="c">Tipo de ligação</th><th scope="col">Para (lado “um”)</th><th scope="col">Situação</th><th scope="col">Em linguagem simples</th></tr></thead><tbody>
+<tr><td><a href="#tb-obras" class="tref">Obras</a><div class='sub'>id_municipio</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-municipios" class="tref">Municípios</a><div class='sub'>id_municipio</div></td><td><span class="muted">Ativa</span></td><td><span class="rsent">Cada registro de <b>Obras</b> aponta para um único registro de <b>Municípios</b>, pela coluna <code>id_municipio</code>.</span></td></tr>
+<tr><td><a href="#tb-obras" class="tref">Obras</a><div class='sub'>id_programa</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-programas" class="tref">Programas</a><div class='sub'>id_programa</div></td><td><span class="muted">Ativa</span></td><td><span class="rsent">Cada registro de <b>Obras</b> aponta para um único registro de <b>Programas</b>, pela coluna <code>id_programa</code>.</span></td></tr>
+<tr><td><a href="#tb-pagamentos" class="tref">Pagamentos</a><div class='sub'>id_obra</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-obras" class="tref">Obras</a><div class='sub'>id_obra</div></td><td><span class="muted">Ativa</span></td><td><span class="rsent">Cada registro de <b>Pagamentos</b> aponta para um único registro de <b>Obras</b>, pela coluna <code>id_obra</code>.</span></td></tr>
+<tr><td><a href="#tb-pagamentos" class="tref">Pagamentos</a><div class='sub'>dt_pagamento</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-calendario" class="tref">Calendário</a><div class='sub'>Data</div></td><td><span class="muted">Ativa</span></td><td><span class="rsent">Cada registro de <b>Pagamentos</b> aponta para um único registro de <b>Calendário</b>, pela coluna <code>dt_pagamento</code>.</span></td></tr>
+<tr><td><a href="#tb-pagamentos" class="tref">Pagamentos</a><div class='sub'>dt_empenho</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-calendario" class="tref">Calendário</a><div class='sub'>Data</div></td><td><span class="badge warn">Inativa</span></td><td><span class="rsent">Cada registro de <b>Pagamentos</b> aponta para um único registro de <b>Calendário</b>, pela coluna <code>dt_empenho</code>. A ligação está desligada e só é usada quando uma medida a ativa.</span></td></tr>
+<tr><td><a href="#tb-obras" class="tref">Obras</a><div class='sub'>dt_inicio</div></td><td class="c"><span class='card'>N:1</span><div class='rsent muted'>muitos para um<br>filtro em um sentido</div></td><td><a href="#tb-calendario" class="tref">Calendário</a><div class='sub'>Data</div></td><td><span class="badge warn">Inativa</span></td><td><span class="rsent">Cada registro de <b>Obras</b> aponta para um único registro de <b>Calendário</b>, pela coluna <code>dt_inicio</code>. A ligação está desligada e só é usada quando uma medida a ativa.</span></td></tr>
+</tbody></table></div></div>
+<h3 id="rel-auto">3.3 <a href="#gl-autodate" class="term" title="Tabela oculta que o Power BI cria para cada coluna de data quando a opção “Data/hora automática” está ligada. Permite navegar por ano, trimestre, mês e dia.">Tabelas automáticas de data</a> · 0</h3>
+<p class="muted">Nenhuma tabela automática de data (opção <i>Data/hora automática</i> desativada).</p>
+<h3 id="rls">3.4 Segurança em nível de linha (<a href="#gl-rls" class="term" title="Regras que limitam quais linhas cada perfil de usuário pode ver no relatório.">RLS</a>)</h3>
+<p>Cada perfil (função) abaixo limita as linhas que seus usuários conseguem ver. A atribuição de pessoas e grupos aos perfis é feita no Serviço do Power BI e não consta do arquivo.</p>
+<div class="br-table"><div class="responsive"><table><thead><tr><th scope="col">Perfil</th><th scope="col">Tabela filtrada</th><th scope="col">Regra (DAX)</th></tr></thead><tbody>
+<tr><td><b>Gestor estadual</b></td><td><a href="#tb-municipios" class="tref">Municípios</a></td><td><pre class="code" data-lang="dax"><code>Municípios[sg_uf] IN {&quot;SP&quot;, &quot;RJ&quot;, &quot;MG&quot;}</code></pre></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="sec" id="tabelas"><summary><h2><span class="num">4</span>Dicionário de dados<span class="h2s">o que cada tabela e coluna guarda</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p>Cada ficha abaixo descreve <b>uma tabela</b>: para que ela serve no modelo, de onde vem, com quais outras se liga e o que significa cada uma das suas <a href="#gl-coluna" class="term" title="Um tipo de informação dentro de uma tabela, como “data de envio” ou “valor total”.">colunas</a>.</p><p>Quando o modelo não traz uma descrição oficial, o documento mostra um <span class="sug">significado provável</span>, deduzido dos prefixos do nome (ex.: <code>dt_</code> = data, <code>vl_</code> = valor, <code>id_</code> = identificador). Ele serve de pista e deve ser confirmado.</p></div>
+<p class="muted">Tipos de dados e formatos conforme definidos no modelo. O marcador “em N visuais” indica em quantos visuais a coluna é usada no relatório. O papel de cada tabela (cadastro, registros etc.) é deduzido das ligações entre as tabelas.</p>
+<details class="tcard" id="tb-municipios"><summary><header><h3>4.1 Municípios</h3><div><span class="badge info" title="descreve itens únicos que outras tabelas referenciam">Dimensão (cadastro)</span> <span class="badge o-pg">PostgreSQL · cadastro.municipio</span> <span class="badge ">5 colunas</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum">Cadastro dos municípios atendidos pelo programa.<br><b>Papel no modelo:</b> <a href="#gl-dim" class="term" title="Tabela de cadastro que descreve itens (ex.: programas, municípios). É usada para filtrar e agrupar os fatos.">Dimensão (cadastro)</a> — descreve itens únicos que outras tabelas referenciam. Origem: PostgreSQL · cadastro.municipio. Liga-se a 1 outra tabela.</p>
+<div class="rels"><b>Liga-se a:</b> <a href="#tb-obras" class="tref">Obras</a> <span class='muted'>(por id_municipio · um para muitos)</span></div>
+<div class="rels muted">Tratamentos no Power Query: <a href="#tr-tb-municipios">1 etapa(s) — ver de → para</a>.</div>
+<details class="box"><summary>Código de origem (M)</summary><pre class="code" data-lang="m"><code>let
+    Fonte = PostgreSQL.Database(Servidor, &quot;obras&quot;),
+    Tabela = Fonte{[Schema=&quot;cadastro&quot;,Item=&quot;municipio&quot;]}[Data],
+    Resultado = Table.TransformColumns(Tabela, {{&quot;nm_municipio&quot;, Text.Proper, type text}})
+in
+    Resultado</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas importadas · 5</div></div></div><div class="responsive"><table><caption>Colunas importadas · 5</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>id_municipio</code></td><td>Código IBGE do município.</td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>nm_municipio</code></td><td><span class="sug">Nome — municipio</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>sg_uf</code></td><td><span class="sug">Sigla — uf</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>nm_regiao</code></td><td><span class="sug">Nome — regiao</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>qt_populacao</code></td><td><span class="sug">Quantidade — populacao</span></td><td class="ty">Número inteiro</td><td><code class="sm">#,0</code></td><td></td></tr>
+</tbody></table></div></div>
+<div class="hier"><b>Hierarquias:</b> Localização <span class="muted">(Região › UF › Município)</span></div>
+</div></details>
+<details class="tcard" id="tb-programas"><summary><header><h3>4.2 Programas</h3><div><span class="badge info" title="descreve itens únicos que outras tabelas referenciam">Dimensão (cadastro)</span> <span class="badge o-pg">PostgreSQL · cadastro.programa</span> <span class="badge ">4 colunas</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum"><b>Papel no modelo:</b> <a href="#gl-dim" class="term" title="Tabela de cadastro que descreve itens (ex.: programas, municípios). É usada para filtrar e agrupar os fatos.">Dimensão (cadastro)</a> — descreve itens únicos que outras tabelas referenciam. Origem: PostgreSQL · cadastro.programa. Liga-se a 1 outra tabela.</p>
+<div class="rels"><b>Liga-se a:</b> <a href="#tb-obras" class="tref">Obras</a> <span class='muted'>(por id_programa · um para muitos)</span></div>
+<details class="box"><summary>Código de origem (M)</summary><pre class="code" data-lang="m"><code>let
+    Fonte = PostgreSQL.Database(Servidor, &quot;obras&quot;),
+    Tabela = Fonte{[Schema=&quot;cadastro&quot;,Item=&quot;programa&quot;]}[Data]
+in
+    Tabela</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas importadas · 4</div></div></div><div class="responsive"><table><caption>Colunas importadas · 4</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>id_programa</code></td><td><span class="sug">Identificador — programa</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>nm_programa</code></td><td><span class="sug">Nome — programa</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>ds_eixo</code></td><td><span class="sug">Descrição — eixo</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">filtro</span></td></tr>
+<tr><td><code>ano_lancamento</code></td><td><span class="sug">Ano — lancamento</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="tb-obras"><summary><header><h3>4.3 Obras</h3><div><span class="badge info" title="funciona como cadastro para algumas tabelas e como registro para outras">Intermediária</span> <span class="badge o-pg">PostgreSQL · obras.obra</span> <span class="badge ">10 colunas</span> <span class="badge ">1 calculada</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum">Uma linha por obra contratada.<br><b>Papel no modelo:</b> Intermediária — funciona como cadastro para algumas tabelas e como registro para outras. Origem: PostgreSQL · obras.obra. Liga-se a 4 outras tabelas.</p>
+<div class="rels"><b>Liga-se a:</b> <a href="#tb-municipios" class="tref">Municípios</a> <span class='muted'>(por id_municipio · muitos para um)</span> · <a href="#tb-programas" class="tref">Programas</a> <span class='muted'>(por id_programa · muitos para um)</span> · <a href="#tb-pagamentos" class="tref">Pagamentos</a> <span class='muted'>(por id_obra · um para muitos)</span> · <a href="#tb-calendario" class="tref">Calendário</a> <span class='muted'>(por dt_inicio · muitos para um, desativada)</span></div>
+<div class="rels muted">Tratamentos no Power Query: <a href="#tr-tb-obras">9 etapa(s) — ver de → para</a>.</div>
+<details class="box"><summary>Código de origem (M)</summary><pre class="code" data-lang="m"><code>let
+    Fonte = PostgreSQL.Database(Servidor, &quot;obras&quot;),
+    Tabela = Fonte{[Schema=&quot;obras&quot;,Item=&quot;obra&quot;]}[Data],
+    Renomeadas = Table.RenameColumns(Tabela, {{&quot;situacao&quot;, &quot;st_obra&quot;}, {&quot;valor&quot;, &quot;vl_contratado&quot;}}),
+    Tipos = Table.TransformColumnTypes(Renomeadas, {{&quot;dt_inicio&quot;, type date}, {&quot;dt_previsao_fim&quot;, type date}, {&quot;vl_contratado&quot;, Currency.Type}}),
+    SemCanceladas = Table.SelectRows(Tipos, each [st_obra] &lt;&gt; &quot;CANCELADA&quot;),
+    Situacao = Table.ReplaceValue(SemCanceladas, &quot;EM_EXECUCAO&quot;, &quot;Em execução&quot;, Replacer.ReplaceText, {&quot;st_obra&quot;}),
+    Resultado = Table.RemoveColumns(Situacao, {&quot;usuario_cadastro&quot;, &quot;dh_ultima_alteracao&quot;})
+in
+    Resultado</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas importadas · 9</div></div></div><div class="responsive"><table><caption>Colunas importadas · 9</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>id_obra</code></td><td><span class="sug">Identificador — obra</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>id_municipio</code></td><td><span class="sug">Identificador — municipio</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>id_programa</code></td><td><span class="sug">Identificador — programa</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>ds_obra</code></td><td><span class="sug">Descrição — obra</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 2 visuais</span></td></tr>
+<tr><td><code>st_obra</code></td><td><span class="sug">Situação — obra</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>dt_inicio</code></td><td><span class="sug">Data — inicio</span></td><td class="ty">Data</td><td><code class="sm">dd/MM/yyyy</code></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>dt_previsao_fim</code></td><td><span class="sug">Data — previsao fim</span></td><td class="ty">Data</td><td><code class="sm">dd/MM/yyyy</code></td><td></td></tr>
+<tr><td><code>vl_contratado</code></td><td><span class="sug">Valor — contratado</span></td><td class="ty">Decimal fixo</td><td><code class="sm">R$ #,0.00</code></td><td></td></tr>
+<tr><td><code>pc_execucao_fisica</code></td><td><span class="sug">Percentual — execucao fisica</span></td><td class="ty">Número decimal</td><td><code class="sm">0.0%</code></td><td></td></tr>
+</tbody></table></div></div>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title"><a href="#gl-coluna-calc" class="term" title="Coluna criada dentro do Power BI por uma fórmula DAX. É calculada linha a linha quando os dados são atualizados.">Colunas calculadas</a> (DAX) · 1</div></div></div><div class="responsive"><table><caption>Colunas calculadas (DAX) · 1</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Marcadores</th><th scope="col">Fórmula</th></tr></thead><tbody>
+<tr><td><code>Faixa de execução</code></td><td><span class="muted">—</span></td><td class="ty">Texto</td><td><span class="flag use">em 1 visual</span></td><td><details><summary>ver fórmula</summary><pre class="code" data-lang="dax"><code>SWITCH(
+    TRUE(),
+    Obras[pc_execucao_fisica] &gt;= 1, &quot;Concluída&quot;,
+    Obras[pc_execucao_fisica] &gt;= 0.5, &quot;Mais da metade&quot;,
+    &quot;Início&quot;
+)</code></pre></details></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="tb-pagamentos"><summary><header><h3>4.4 Pagamentos</h3><div><span class="badge info" title="registra acontecimentos ou movimentos que apontam para os cadastros">Fato (registros)</span> <span class="badge o-sql">PostgreSQL · consulta nativa (SQL)</span> <span class="badge ">5 colunas</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum"><b>Papel no modelo:</b> <a href="#gl-fato" class="term" title="Tabela que registra acontecimentos ou movimentos (ex.: obras, pagamentos). Costuma ter muitas linhas que apontam para os cadastros.">Fato (registros)</a> — registra acontecimentos ou movimentos que apontam para os cadastros. Origem: PostgreSQL · consulta nativa (SQL). Liga-se a 2 outras tabelas.</p>
+<div class="rels"><b>Liga-se a:</b> <a href="#tb-obras" class="tref">Obras</a> <span class='muted'>(por id_obra · muitos para um)</span> · <a href="#tb-calendario" class="tref">Calendário</a> <span class='muted'>(por dt_pagamento · muitos para um)</span> · <a href="#tb-calendario" class="tref">Calendário</a> <span class='muted'>(por dt_empenho · muitos para um, desativada)</span></div>
+<details class="box"><summary>Código de origem (SQL nativo / M)</summary><pre class="code" data-lang="m"><code>let
+    Fonte = Value.NativeQuery(PostgreSQL.Database(Servidor, &quot;obras&quot;), &quot;SELECT p.id_pagamento, p.id_obra, p.dt_pagamento, p.dt_empenho, p.vl_pago FROM financeiro.pagamento p WHERE p.vl_pago &gt; 0&quot;, null, [EnableFolding=true])
+in
+    Fonte</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas importadas · 5</div></div></div><div class="responsive"><table><caption>Colunas importadas · 5</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>id_pagamento</code></td><td><span class="sug">Identificador — pagamento</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td></td></tr>
+<tr><td><code>id_obra</code></td><td><span class="sug">Identificador — obra</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>dt_pagamento</code></td><td><span class="sug">Data — pagamento</span></td><td class="ty">Data</td><td><code class="sm">dd/MM/yyyy</code></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>dt_empenho</code></td><td><span class="sug">Data — empenho</span></td><td class="ty">Data</td><td><code class="sm">dd/MM/yyyy</code></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>vl_pago</code></td><td><span class="sug">Valor — pago</span></td><td class="ty">Decimal fixo</td><td><code class="sm">R$ #,0.00</code></td><td></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="tb-calendario"><summary><header><h3>4.5 Calendário</h3><div><span class="badge info" title="descreve itens únicos que outras tabelas referenciam">Dimensão (cadastro)</span> <span class="badge o-dax">Tabela calculada (DAX)</span> <span class="badge ">4 colunas</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum">Tabela de datas do modelo.<br><b>Papel no modelo:</b> <a href="#gl-dim" class="term" title="Tabela de cadastro que descreve itens (ex.: programas, municípios). É usada para filtrar e agrupar os fatos.">Dimensão (cadastro)</a> — descreve itens únicos que outras tabelas referenciam. Criada por fórmula DAX dentro do Power BI. Liga-se a 2 outras tabelas.</p>
+<div class="rels"><b>Liga-se a:</b> <a href="#tb-pagamentos" class="tref">Pagamentos</a> <span class='muted'>(por Data · um para muitos)</span> · <a href="#tb-pagamentos" class="tref">Pagamentos</a> <span class='muted'>(por Data · um para muitos, desativada)</span> · <a href="#tb-obras" class="tref">Obras</a> <span class='muted'>(por Data · um para muitos, desativada)</span></div>
+<details class="box"><summary>Código de origem (DAX)</summary><pre class="code" data-lang="dax"><code>ADDCOLUMNS(
+    CALENDAR(MIN(Obras[dt_inicio]), MAX(Obras[dt_previsao_fim])),
+    &quot;Ano&quot;, YEAR([Date]),
+    &quot;Mês&quot;, FORMAT([Date], &quot;mmm&quot;),
+    &quot;Nº Mês&quot;, MONTH([Date])
+)</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas da tabela · 4</div></div></div><div class="responsive"><table><caption>Colunas da tabela · 4</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>Data</code></td><td><span class="muted">—</span></td><td class="ty">Data</td><td><code class="sm">dd/MM/yyyy</code></td><td><span class="flag key" title="Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.">chave</span></td></tr>
+<tr><td><code>Ano</code></td><td><span class="muted">—</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag use">filtro</span></td></tr>
+<tr><td><code>Mês</code></td><td><span class="muted">—</span></td><td class="ty">Texto</td><td><span class="muted">—</span></td><td><span class="flag">ordenada por Nº Mês</span><span class="flag use">em 1 visual</span></td></tr>
+<tr><td><code>Nº Mês</code></td><td><span class="muted">—</span></td><td class="ty">Número inteiro</td><td><span class="muted">—</span></td><td><span class="flag" title="Não aparece na lista de campos para quem monta visuais">oculta</span></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="tb-controle-de-atualizacao"><summary><header><h3>4.6 Controle de Atualização</h3><div><span class="badge info" title="não se liga a nenhuma outra tabela; costuma servir para parâmetros, controle ou cálculos auxiliares">Tabela isolada</span> <span class="badge o-m">Power Query (M) · tabela gerada</span> <span class="badge ">1 coluna</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum"><b>Papel no modelo:</b> Tabela isolada — não se liga a nenhuma outra tabela; costuma servir para parâmetros, controle ou cálculos auxiliares. Origem: Power Query (M) · tabela gerada.</p>
+<details class="box"><summary>Código de origem (M)</summary><pre class="code" data-lang="m"><code>let
+    Agora = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FixedUtcNow(), -3)),
+    Resultado = #table(type table [DataHoraAtualizacao = datetime], {{Agora}})
+in
+    Resultado</code></pre></details>
+<div class="br-table small dict"><div class="table-header"><div class="top-bar"><div class="table-title">Colunas da tabela · 1</div></div></div><div class="responsive"><table><caption>Colunas da tabela · 1</caption><thead><tr><th scope="col">Coluna</th><th scope="col">Significado</th><th scope="col">Tipo</th><th scope="col">Formato</th><th scope="col">Marcadores</th></tr></thead><tbody>
+<tr><td><code>DataHoraAtualizacao</code></td><td><span class="muted">—</span></td><td class="ty">Data/hora</td><td><code class="sm">dd/MM/yyyy HH:mm</code></td><td></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="tb-medidas"><summary><header><h3>4.7 Medidas</h3><div><span class="badge info" title="guarda apenas as medidas (indicadores); não tem dados próprios">Tabela de medidas</span> <span class="badge o-dax">Tabela calculada (DAX)</span> <span class="badge ">0 colunas</span> <span class="badge calc">12 medidas</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<p class="tsum"><b>Papel no modelo:</b> Tabela de medidas — guarda apenas as medidas (indicadores); não tem dados próprios.</p>
+<details class="box"><summary>Código de origem (DAX)</summary><pre class="code" data-lang="dax"><code>ROW(&quot;Column&quot;, BLANK())</code></pre></details>
+<p class="muted">Tabela contêiner das 12 medidas do modelo (sem colunas de dados; coluna auxiliar oculta: <code>Column</code>). Ver <a href="#medidas">seção 5</a>.</p>
+</div></details>
+</div></details>
+<details class="sec" id="medidas"><summary><h2><span class="num">5</span>Catálogo de medidas · 12<span class="h2s">como cada indicador é calculado</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p><a href="#gl-medida" class="term" title="Fórmula que calcula um indicador (soma, contagem, percentual…) no momento em que o relatório é usado, respeitando os filtros selecionados.">Medidas</a> são os <b>indicadores calculados</b> do painel: totais, contagens, percentuais e textos formatados. Elas são recalculadas a cada clique, respeitando os filtros escolhidos.</p><p>Em cada ficha, a linha <b>O que calcula</b> explica a medida em texto. Quando o modelo não traz descrição oficial, essa explicação é uma <span class="sug">leitura automática</span> da fórmula. Logo abaixo ficam as tabelas de onde ela lê dados, as medidas das quais depende, onde aparece no relatório e a fórmula exata em <a href="#gl-dax" class="term" title="Linguagem de fórmulas do Power BI, usada em medidas, colunas calculadas e tabelas calculadas.">DAX</a>.</p></div>
+<p class="muted">Todas as medidas estão na tabela <code>Medidas</code>. As categorias seguem regras de nomenclatura e as dependências vêm da análise das fórmulas.</p>
+<div class="cat-sum"><a href="#cat-neg" class="catpill c-neg"><b>7</b> Negócio</a><a href="#cat-card" class="catpill c-card"><b>2</b> Formatação para card</a><a href="#cat-cor" class="catpill c-cor"><b>1</b> Formatação condicional</a><a href="#cat-html" class="catpill c-html"><b>1</b> Visual HTML</a><a href="#cat-teste" class="catpill c-teste"><b>1</b> Teste / diagnóstico</a></div>
+<div class="toolbar"><input id="q" type="search" placeholder="Filtrar medidas por nome, tabela ou descrição…"><label><input type="checkbox" id="qexpr"> buscar também na fórmula</label><span id="qcount" class="muted"></span></div>
+<div class="mcat" id="cat-neg"><h3><span class="dot c-neg"></span>Negócio · 7</h3><p class="muted">Indicadores e cálculos de negócio</p>
+<details class="measure" id="m-0" data-s="total de obras medidas obras quantidade de obras contratadas no filtro atual."><summary><span class="mname">Total de Obras</span><span class="mmeta">1 tabela · usa 0 · usada por 2 · 0 visuais</span><span class="mdesc">Quantidade de obras contratadas no filtro atual.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread">Quantidade de obras contratadas no filtro atual.</span></dd><dt>Formato</dt><dd><code class="sm">#,0</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: id_obra"><a href="#tb-obras" class="tref">Obras</a></span></dd><dt>Usa as medidas</dt><dd><span class=muted>—</span></dd><dt>É usada pelas medidas</dt><dd><a href="#m-4" class="mref">Obras Concluídas</a>, <a href="#m-7" class="mref">Total de Obras Card</a></dd><dt>Aparece no relatório em</dt><dd><span class=muted>não aparece em nenhum visual</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>DISTINCTCOUNT(Obras[id_obra])</code></pre></div></details>
+<details class="measure" id="m-1" data-s="valor contratado medidas obras soma de vl_contratado (obras)."><summary><span class="mname">Valor Contratado</span><span class="mmeta">1 tabela · usa 0 · usada por 1 · 2 visuais</span><span class="mdesc">Soma de vl_contratado (Obras).</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Soma de <code>vl_contratado</code> (Obras).</span></span></dd><dt>Formato</dt><dd><code class="sm">R$ #,0.00</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: vl_contratado"><a href="#tb-obras" class="tref">Obras</a></span></dd><dt>Usa as medidas</dt><dd><span class=muted>—</span></dd><dt>É usada pelas medidas</dt><dd><a href="#m-3" class="mref">% Pago</a></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 6)</span> · <a href="#pg-obras-em-detalhe">Obras em detalhe</a> <span class="muted">(visual 1)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>SUM(Obras[vl_contratado])</code></pre></div></details>
+<details class="measure" id="m-2" data-s="valor pago medidas pagamentos soma de vl_pago (pagamentos)."><summary><span class="mname">Valor Pago</span><span class="mmeta">1 tabela · usa 0 · usada por 3 · 3 visuais</span><span class="mdesc">Soma de vl_pago (Pagamentos).</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Soma de <code>vl_pago</code> (Pagamentos).</span></span></dd><dt>Formato</dt><dd><code class="sm">R$ #,0.00</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: vl_pago"><a href="#tb-pagamentos" class="tref">Pagamentos</a></span></dd><dt>Usa as medidas</dt><dd><span class=muted>—</span></dd><dt>É usada pelas medidas</dt><dd><a href="#m-3" class="mref">% Pago</a>, <a href="#m-5" class="mref">Pagamentos por Empenho</a>, <a href="#m-8" class="mref">Valor Pago Card</a></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 7)</span> · <a href="#pg-obras-em-detalhe">Obras em detalhe</a> <span class="muted">(visual 1)</span> · <a href="#pg-dica-obra">Dica - Obra</a> <span class="muted">(visual 1)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>SUM(Pagamentos[vl_pago])</code></pre></div></details>
+<details class="measure" id="m-3" data-s="% pago medidas percentual do valor contratado que ja foi pago."><summary><span class="mname">% Pago</span><span class="mmeta">0 tabelas · usa 2 · usada por 0 · 1 visual</span><span class="mdesc">Percentual do valor contratado que já foi pago.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread">Percentual do valor contratado que já foi pago.</span></dd><dt>Formato</dt><dd><code class="sm">0.0%</code></dd><dt>Lê dados de</dt><dd><span class=muted>—</span></dd><dt>Usa as medidas</dt><dd><a href="#m-2" class="mref">Valor Pago</a>, <a href="#m-1" class="mref">Valor Contratado</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 4)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>DIVIDE([Valor Pago], [Valor Contratado])</code></pre></div></details>
+<details class="measure" id="m-4" data-s="obras concluidas medidas obras o valor da medida “total de obras”, considerando apenas st_obra = &quot;concluida&quot;."><summary><span class="mname">Obras Concluídas</span><span class="mmeta">1 tabela · usa 1 · usada por 0 · 0 visuais</span><span class="mdesc">O valor da medida “Total de Obras”, considerando apenas st_obra = &quot;Concluída&quot;.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">O valor da medida “Total de Obras”, considerando apenas <code>st_obra</code> = &quot;Concluída&quot;.</span></span></dd><dt>Formato</dt><dd><code class="sm">#,0</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: st_obra"><a href="#tb-obras" class="tref">Obras</a></span></dd><dt>Usa as medidas</dt><dd><a href="#m-0" class="mref">Total de Obras</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><span class=muted>não aparece em nenhum visual</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>CALCULATE([Total de Obras], Obras[st_obra] = &quot;Concluída&quot;)</code></pre></div></details>
+<details class="measure" id="m-5" data-s="pagamentos por empenho medidas pagamentos calendario o valor da medida “valor pago”, com filtros ou ajustes de contexto (ver formula)."><summary><span class="mname">Pagamentos por Empenho</span><span class="mmeta">2 tabelas · usa 1 · usada por 0 · 1 visual</span><span class="mdesc">O valor da medida “Valor Pago”, com filtros ou ajustes de contexto (ver fórmula).</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">O valor da medida “Valor Pago”, com filtros ou ajustes de contexto (ver fórmula).</span></span></dd><dt>Formato</dt><dd><code class="sm">R$ #,0.00</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: dt_empenho"><a href="#tb-pagamentos" class="tref">Pagamentos</a></span> <span class="chip" title="Colunas: Data"><a href="#tb-calendario" class="tref">Calendário</a></span></dd><dt>Usa as medidas</dt><dd><a href="#m-2" class="mref">Valor Pago</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 7)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>CALCULATE([Valor Pago], USERELATIONSHIP(Pagamentos[dt_empenho], &#x27;Calendário&#x27;[Data]))</code></pre></div></details>
+<details class="measure" id="m-6" data-s="execucao media medidas obras media de pc_execucao_fisica (obras)."><summary><span class="mname">Execução Média</span><span class="mmeta">1 tabela · usa 0 · usada por 2 · 1 visual</span><span class="mdesc">Média de pc_execucao_fisica (Obras).</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Média de <code>pc_execucao_fisica</code> (Obras).</span></span></dd><dt>Formato</dt><dd><code class="sm">0.0%</code></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: pc_execucao_fisica"><a href="#tb-obras" class="tref">Obras</a></span></dd><dt>Usa as medidas</dt><dd><span class=muted>—</span></dd><dt>É usada pelas medidas</dt><dd><a href="#m-9" class="mref">Cor Execução</a>, <a href="#m-10" class="mref">Barra Execução HTML</a></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 8)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>AVERAGE(Obras[pc_execucao_fisica])</code></pre></div></details>
+</div>
+<div class="mcat" id="cat-card"><h3><span class="dot c-card"></span>Formatação para card · 2</h3><p class="muted">Sufixo “Card” — versões formatadas para exibição</p>
+<details class="measure" id="m-7" data-s="total de obras card medidas texto formatado para exibicao a partir do valor da medida “total de obras”."><summary><span class="mname">Total de Obras Card</span><span class="mmeta">0 tabelas · usa 1 · usada por 0 · 1 visual</span><span class="mdesc">Texto formatado para exibição a partir do valor da medida “Total de Obras”.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Texto formatado para exibição a partir do valor da medida “Total de Obras”.</span></span></dd><dt>Lê dados de</dt><dd><span class=muted>—</span></dd><dt>Usa as medidas</dt><dd><a href="#m-0" class="mref">Total de Obras</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 2)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>FORMAT([Total de Obras], &quot;#,0&quot;)</code></pre></div></details>
+<details class="measure" id="m-8" data-s="valor pago card medidas calculo composto usa a medida “valor pago”. detalhes na formula."><summary><span class="mname">Valor Pago Card</span><span class="mmeta">0 tabelas · usa 1 · usada por 0 · 1 visual</span><span class="mdesc">Cálculo composto usa a medida “Valor Pago”. Detalhes na fórmula.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Cálculo composto usa a medida “Valor Pago”. Detalhes na fórmula.</span></span></dd><dt>Lê dados de</dt><dd><span class=muted>—</span></dd><dt>Usa as medidas</dt><dd><a href="#m-2" class="mref">Valor Pago</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 3)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>FORMAT([Valor Pago] / 1000000, &quot;R$ #,0.0&quot;) &amp; &quot; mi&quot;</code></pre></div></details>
+</div>
+<div class="mcat" id="cat-cor"><h3><span class="dot c-cor"></span>Formatação condicional · 1</h3><p class="muted">Prefixo “Cor” — retornam cor para formatação</p>
+<details class="measure" id="m-9" data-s="cor execucao medidas retorna uma cor, usada na formatacao condicional de algum visual."><summary><span class="mname">Cor Execução</span><span class="mmeta">0 tabelas · usa 1 · usada por 0 · 1 visual</span><span class="mdesc">Retorna uma cor, usada na formatação condicional de algum visual.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Retorna uma cor, usada na formatação condicional de algum visual.</span></span></dd><dt>Lê dados de</dt><dd><span class=muted>—</span></dd><dt>Usa as medidas</dt><dd><a href="#m-6" class="mref">Execução Média</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 8)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>IF([Execução Média] &gt;= 0.5, &quot;#168821&quot;, &quot;#E52207&quot;)</code></pre></div></details>
+</div>
+<div class="mcat" id="cat-html"><h3><span class="dot c-html"></span>Visual HTML · 1</h3><p class="muted">Contêm “HTML” no nome — geram marcação HTML/SVG para visuais</p>
+<details class="measure" id="m-10" data-s="barra execucao html medidas gera codigo html/svg que e exibido por um visual personalizado no relatorio."><summary><span class="mname">Barra Execução HTML</span><span class="mmeta">0 tabelas · usa 1 · usada por 0 · 1 visual</span><span class="mdesc">Gera código HTML/SVG que é exibido por um visual personalizado no relatório.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Gera código HTML/SVG que é exibido por um visual personalizado no relatório.</span></span></dd><dt>Lê dados de</dt><dd><span class=muted>—</span></dd><dt>Usa as medidas</dt><dd><a href="#m-6" class="mref">Execução Média</a></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><a href="#pg-visao-geral">Visão geral</a> <span class="muted">(visual 9)</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>&quot;&lt;div style=&#x27;width:&quot; &amp; FORMAT([Execução Média], &quot;0%&quot;) &amp; &quot;;background:#1351B4;height:8px&#x27;&gt;&lt;/div&gt;&quot;</code></pre></div></details>
+</div>
+<div class="mcat" id="cat-teste"><h3><span class="dot c-teste"></span>Teste / diagnóstico · 1</h3><p class="muted">Prefixos “Teste” ou “Diagnóstico”</p>
+<details class="measure" id="m-11" data-s="teste total linhas medidas obras medida de teste ou diagnostico, usada para conferencia durante o desenvolvimento."><summary><span class="mname">Teste Total Linhas</span><span class="mmeta">1 tabela · usa 0 · usada por 0 · 0 visuais</span><span class="mdesc">Medida de teste ou diagnóstico, usada para conferência durante o desenvolvimento.</span></summary>
+<div class="mbody"><dl><dt>O que calcula</dt><dd><span class="mread"><span class="sug">Medida de teste ou diagnóstico, usada para conferência durante o desenvolvimento.</span></span></dd><dt>Lê dados de</dt><dd><span class="chip" title="Colunas: —"><a href="#tb-obras" class="tref">Obras</a></span></dd><dt>Usa as medidas</dt><dd><span class=muted>—</span></dd><dt>É usada pelas medidas</dt><dd><span class=muted>nenhuma outra medida</span></dd><dt>Aparece no relatório em</dt><dd><span class=muted>não aparece em nenhum visual</span></dd></dl><div class="flabel">Fórmula (DAX)</div><pre class="code" data-lang="dax"><code>COUNTROWS(Obras)</code></pre></div></details>
+</div>
+</div></details>
+<details class="sec" id="paginas"><summary><h2><span class="num">6</span>Páginas e visuais · 3<span class="h2s">o que aparece em cada tela do relatório</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p>Cada <b>página</b> é uma tela do relatório. Para cada uma há um <b>esquema</b> com a posição dos <a href="#gl-visual" class="term" title="Elemento do relatório que exibe dados: gráfico, tabela, cartão, mapa, segmentação etc.">visuais</a> (os números) e uma tabela que diz o tipo e o título de cada visual, <b>quais dados ele exibe</b> e quais filtros aplica.</p><p>Campos em <span class="chip ms">verde</span> são medidas (indicadores); em <span class="chip col">azul</span>, colunas, com a tabela de origem; em <span class="chip miss">amarelo</span>, campos que não existem mais no modelo e precisam de correção.</p></div>
+<p class="muted">Informações lidas do layout do relatório. Páginas ocultas não aparecem na navegação; <a href="#gl-tooltip" class="term" title="Página oculta exibida como um balão quando o usuário passa o mouse sobre um visual.">páginas de dica de ferramenta</a> surgem como balão ao passar o mouse sobre um visual. Visuais sem título definido aparecem com “—”.</p>
+<div class="br-table"><div class="responsive"><table><thead><tr><th scope="col">Página</th><th scope="col" class="r">Visuais de dados</th><th scope="col" class="r">Decorativos / navegação</th><th scope="col">Situação</th><th scope="col">Tamanho</th></tr></thead><tbody>
+<tr><td><a href="#pg-visao-geral" class="tref">Visão geral</a></td><td class="r">8</td><td class="r">1</td><td><span class="muted">Visível</span></td><td>1280 × 720</td></tr>
+<tr><td><a href="#pg-obras-em-detalhe" class="tref">Obras em detalhe</a></td><td class="r">1</td><td class="r">0</td><td><span class="muted">Visível</span></td><td>1280 × 720</td></tr>
+<tr><td><a href="#pg-dica-obra" class="tref">Dica - Obra</a></td><td class="r">1</td><td class="r">0</td><td><span class="badge warn">Oculta</span> <span class="badge calc">Dica de ferramenta</span></td><td>320 × 240</td></tr>
+</tbody></table></div></div>
+<p><b><a href="#gl-filtro-pg" class="term" title="Filtro configurado no painel de filtros que vale para todos os visuais de uma página ou do relatório inteiro.">Filtros do relatório</a> (valem para todas as páginas):</b> <span class="chip col" title="Calendário[Ano]"><a href="#tb-calendario" class="tref"><span class="tn">Calendário</span>[Ano]</a></span></p>
+<details class="tcard" id="pg-visao-geral"><summary><header><h3>6.1 Visão geral</h3><div><span class="badge ">8 visuais</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<div class="pgmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="640" role="img" aria-label="Disposição dos visuais na página"><rect x="0" y="0" width="1280" height="720" fill="#f8f8f8" stroke="#ccc"/><g><title>1. Caixa de texto</title><rect x="20" y="10" width="700" height="50" rx="4" fill="#e6e6e6" stroke="#888" stroke-width="2"/><text x="370" y="48.333333333333336" text-anchor="middle" font-size="40" font-weight="700" fill="#636363" font-family="Rawline,Raleway,Arial,sans-serif">1</text></g><g><title>2. Cartão — Obras contratadas</title><rect x="20" y="70" width="290" height="110" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="165" y="138.33333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">2</text></g><g><title>3. Cartão — Valor pago</title><rect x="330" y="70" width="290" height="110" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="475" y="138.33333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">3</text></g><g><title>4. Cartão — % do contratado já pago</title><rect x="640" y="70" width="290" height="110" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="785" y="138.33333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">4</text></g><g><title>5. Segmentação de dados — UF</title><rect x="950" y="70" width="310" height="110" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="1105" y="138.33333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">5</text></g><g><title>6. Barras clusterizadas — Valor contratado por programa</title><rect x="20" y="200" width="610" height="300" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="325" y="363.3333333333333" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">6</text></g><g><title>7. Linhas — Pagamentos ao longo do ano</title><rect x="650" y="200" width="610" height="300" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="955" y="363.3333333333333" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">7</text></g><g><title>8. Colunas clusterizadas — Execução física por região</title><rect x="20" y="520" width="610" height="180" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="325" y="623.3333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">8</text></g><g><title>9. Html Content (personalizado)</title><rect x="650" y="520" width="610" height="180" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="955" y="623.3333333333334" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">9</text></g></svg></div>
+<div class="br-table vis"><div class="table-header"><div class="top-bar"><div class="table-title">Visuais da página · 9</div></div></div><div class="responsive"><table><caption>Visuais da página · 9</caption><thead><tr><th scope="col">#</th><th scope="col">Tipo de visual</th><th scope="col">Título</th><th scope="col">Dados exibidos</th><th scope="col">Filtros do visual</th></tr></thead><tbody>
+<tr><td><span class="vn deco">1</span></td><td><span class="vt">Caixa de texto</span><div class="muted">“Painel de Obras Municipais — dados fictícios”</div></td><td class="vtit"><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">2</span></td><td><span class="vt">Cartão</span></td><td class="vtit">Obras contratadas</td><td><span class="chip ms" title="Medida (Medidas)"><a href="#m-7" class="mref">Total de Obras Card</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">3</span></td><td><span class="vt">Cartão</span></td><td class="vtit">Valor pago</td><td><span class="chip ms" title="Medida (Medidas)"><a href="#m-8" class="mref">Valor Pago Card</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">4</span></td><td><span class="vt">Cartão</span></td><td class="vtit">% do contratado já pago</td><td><span class="chip ms" title="Medida (Medidas)"><a href="#m-3" class="mref">% Pago</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">5</span></td><td><span class="vt">Segmentação de dados</span></td><td class="vtit">UF</td><td><span class="chip col" title="Municípios[sg_uf]"><a href="#tb-municipios" class="tref"><span class="tn">Municípios</span>[sg_<wbr>uf]</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">6</span></td><td><span class="vt">Barras clusterizadas</span></td><td class="vtit">Valor contratado por programa</td><td><span class="chip col" title="Programas[nm_programa]"><a href="#tb-programas" class="tref"><span class="tn">Programas</span>[nm_<wbr>programa]</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-1" class="mref">Valor Contratado</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">7</span></td><td><span class="vt">Linhas</span></td><td class="vtit">Pagamentos ao longo do ano</td><td><span class="chip col" title="Calendário[Mês]"><a href="#tb-calendario" class="tref"><span class="tn">Calendário</span>[Mês]</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-2" class="mref">Valor Pago</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-5" class="mref">Pagamentos por Empenho</a></span></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">8</span></td><td><span class="vt">Colunas clusterizadas</span></td><td class="vtit">Execução física por região</td><td><span class="chip col" title="Municípios[nm_regiao]"><a href="#tb-municipios" class="tref"><span class="tn">Municípios</span>[nm_<wbr>regiao]</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-6" class="mref">Execução Média</a></span><div class="muted note">Formatação: <span class="chip ms" title="Medida (Medidas)"><a href="#m-9" class="mref">Cor Execução</a></span></div></td><td><span class="muted">—</span></td></tr>
+<tr><td><span class="vn">9</span></td><td><span class="vt">Html Content (personalizado)</span></td><td class="vtit"><span class="muted">—</span></td><td><span class="chip ms" title="Medida (Medidas)"><a href="#m-10" class="mref">Barra Execução HTML</a></span></td><td><span class="muted">—</span></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="pg-obras-em-detalhe"><summary><header><h3>6.2 Obras em detalhe</h3><div><span class="badge ">1 visual</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<div class="rels"><b><a href="#gl-filtro-pg" class="term" title="Filtro configurado no painel de filtros que vale para todos os visuais de uma página ou do relatório inteiro.">Filtros da página</a>:</b> <span class="chip col" title="Programas[ds_eixo]"><a href="#tb-programas" class="tref"><span class="tn">Programas</span>[ds_<wbr>eixo]</a></span></div>
+<div class="pgmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="640" role="img" aria-label="Disposição dos visuais na página"><rect x="0" y="0" width="1280" height="720" fill="#f8f8f8" stroke="#ccc"/><g><title>1. Tabela — Detalhamento das obras</title><rect x="20" y="20" width="1240" height="600" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="2"/><text x="640" y="333.3333333333333" text-anchor="middle" font-size="40" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">1</text></g></svg></div>
+<div class="br-table vis"><div class="table-header"><div class="top-bar"><div class="table-title">Visuais da página · 1</div></div></div><div class="responsive"><table><caption>Visuais da página · 1</caption><thead><tr><th scope="col">#</th><th scope="col">Tipo de visual</th><th scope="col">Título</th><th scope="col">Dados exibidos</th><th scope="col">Filtros do visual</th></tr></thead><tbody>
+<tr><td><span class="vn">1</span></td><td><span class="vt">Tabela</span></td><td class="vtit">Detalhamento das obras</td><td><span class="chip col" title="Obras[ds_obra]"><a href="#tb-obras" class="tref"><span class="tn">Obras</span>[ds_<wbr>obra]</a></span> <span class="chip col" title="Municípios[nm_municipio]"><a href="#tb-municipios" class="tref"><span class="tn">Municípios</span>[nm_<wbr>municipio]</a></span> <span class="chip col" title="Obras[Faixa de execução]"><a href="#tb-obras" class="tref"><span class="tn">Obras</span>[Faixa de execução]</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-1" class="mref">Valor Contratado</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-2" class="mref">Valor Pago</a></span></td><td><span class="chip col" title="Obras[st_obra]"><a href="#tb-obras" class="tref"><span class="tn">Obras</span>[st_<wbr>obra]</a></span></td></tr>
+</tbody></table></div></div>
+</div></details>
+<details class="tcard" id="pg-dica-obra"><summary><header><h3>6.3 Dica - Obra</h3><div><span class="badge ">1 visual</span> <span class="badge warn">Oculta</span> <span class="badge calc">Dica de ferramenta</span></div></header><span class="acc-ico" aria-hidden="true"></span></summary><div class="tc-body">
+<div class="pgmap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" role="img" aria-label="Disposição dos visuais na página"><rect x="0" y="0" width="320" height="240" fill="#f8f8f8" stroke="#ccc"/><g><title>1. Cartão de várias linhas</title><rect x="0" y="0" width="320" height="240" rx="4" fill="#EDF5FF" stroke="#1351B4" stroke-width="1"/><text x="160" y="125.33333333333333" text-anchor="middle" font-size="16" font-weight="700" fill="#0c326f" font-family="Rawline,Raleway,Arial,sans-serif">1</text></g></svg></div>
+<div class="br-table vis"><div class="table-header"><div class="top-bar"><div class="table-title">Visuais da página · 1</div></div></div><div class="responsive"><table><caption>Visuais da página · 1</caption><thead><tr><th scope="col">#</th><th scope="col">Tipo de visual</th><th scope="col">Título</th><th scope="col">Dados exibidos</th><th scope="col">Filtros do visual</th></tr></thead><tbody>
+<tr><td><span class="vn">1</span></td><td><span class="vt">Cartão de várias linhas</span></td><td class="vtit"><span class="muted">—</span></td><td><span class="chip col" title="Obras[ds_obra]"><a href="#tb-obras" class="tref"><span class="tn">Obras</span>[ds_<wbr>obra]</a></span> <span class="chip ms" title="Medida (Medidas)"><a href="#m-2" class="mref">Valor Pago</a></span></td><td><span class="muted">—</span></td></tr>
+</tbody></table></div></div>
+</div></details>
+</div></details>
+<details class="sec" id="glossario"><summary><h2><span class="num">7</span>Glossário<span class="h2s">termos técnicos explicados</span></h2><span class="acc-ico" aria-hidden="true"></span></summary><div class="sec-body">
+<div class="intro"><b class="lab">Em resumo</b><p>Explicação, em linguagem simples, dos termos técnicos usados neste documento. Ao longo do texto, termos sublinhados levam até aqui.</p></div>
+<div class="br-table gloss"><div class="responsive"><table><thead><tr><th scope="col">Termo</th><th scope="col">Significado</th></tr></thead><tbody>
+<tr id="gl-modelo"><td><b>Modelo semântico</b></td><td>Conjunto de tabelas, ligações e cálculos que o Power BI usa para montar o relatório. É a base por trás dos gráficos.</td></tr>
+<tr id="gl-tabela"><td><b>Tabela</b></td><td>Conjunto de registros (linhas) que guardam as mesmas informações (colunas), como uma planilha.</td></tr>
+<tr id="gl-coluna"><td><b>Coluna</b></td><td>Um tipo de informação dentro de uma tabela, como “data de envio” ou “valor total”.</td></tr>
+<tr id="gl-coluna-calc"><td><b>Coluna calculada</b></td><td>Coluna criada dentro do Power BI por uma fórmula DAX. É calculada linha a linha quando os dados são atualizados.</td></tr>
+<tr id="gl-medida"><td><b>Medida</b></td><td>Fórmula que calcula um indicador (soma, contagem, percentual…) no momento em que o relatório é usado, respeitando os filtros selecionados.</td></tr>
+<tr id="gl-dax"><td><b>DAX</b></td><td>Linguagem de fórmulas do Power BI, usada em medidas, colunas calculadas e tabelas calculadas.</td></tr>
+<tr id="gl-pq"><td><b>Power Query (M)</b></td><td>Etapa de preparação dos dados: conecta-se à fonte, filtra, renomeia e ajusta tipos antes de carregar as tabelas. A linguagem dessa etapa se chama M.</td></tr>
+<tr id="gl-sql"><td><b>Consulta nativa (SQL)</b></td><td>Consulta escrita diretamente na linguagem do banco de dados e executada na própria fonte.</td></tr>
+<tr id="gl-param"><td><b>Parâmetro</b></td><td>Valor configurável usado pelas consultas, como o endereço do servidor ou o nome do banco.</td></tr>
+<tr id="gl-rel"><td><b>Relacionamento</b></td><td>Ligação entre duas tabelas por uma coluna em comum (a chave). É o que permite cruzar as informações das duas.</td></tr>
+<tr id="gl-chave"><td><b>Chave</b></td><td>Coluna usada para ligar uma tabela a outra, normalmente um código ou identificador.</td></tr>
+<tr id="gl-card"><td><b>Cardinalidade</b></td><td>Quantos registros de cada lado se correspondem: N:1 (muitos para um), 1:1 (um para um) ou N:N (muitos para muitos).</td></tr>
+<tr id="gl-filtro"><td><b>Direção do filtro</b></td><td>Sentido em que uma seleção feita em uma tabela se propaga para a outra: em um sentido ou nos dois.</td></tr>
+<tr id="gl-inativo"><td><b>Relacionamento inativo</b></td><td>Ligação que existe no modelo, mas fica desligada; só é usada quando uma medida a ativa com a função USERELATIONSHIP.</td></tr>
+<tr id="gl-fato"><td><b>Tabela fato</b></td><td>Tabela que registra acontecimentos ou movimentos (ex.: obras, pagamentos). Costuma ter muitas linhas que apontam para os cadastros.</td></tr>
+<tr id="gl-dim"><td><b>Tabela dimensão</b></td><td>Tabela de cadastro que descreve itens (ex.: programas, municípios). É usada para filtrar e agrupar os fatos.</td></tr>
+<tr id="gl-autodate"><td><b>Tabela automática de data</b></td><td>Tabela oculta que o Power BI cria para cada coluna de data quando a opção “Data/hora automática” está ligada. Permite navegar por ano, trimestre, mês e dia.</td></tr>
+<tr id="gl-import"><td><b>Modo Import</b></td><td>Os dados são copiados para dentro do Power BI a cada atualização. O relatório não consulta a fonte em tempo real.</td></tr>
+<tr id="gl-dq"><td><b>DirectQuery</b></td><td>Os dados ficam na fonte e são consultados a cada interação com o relatório.</td></tr>
+<tr id="gl-rls"><td><b>RLS (segurança em nível de linha)</b></td><td>Regras que limitam quais linhas cada perfil de usuário pode ver no relatório.</td></tr>
+<tr id="gl-visual"><td><b>Visual</b></td><td>Elemento do relatório que exibe dados: gráfico, tabela, cartão, mapa, segmentação etc.</td></tr>
+<tr id="gl-slicer"><td><b>Segmentação de dados</b></td><td>Visual que funciona como um filtro clicável na página.</td></tr>
+<tr id="gl-filtro-pg"><td><b>Filtro de página / de relatório</b></td><td>Filtro configurado no painel de filtros que vale para todos os visuais de uma página ou do relatório inteiro.</td></tr>
+<tr id="gl-tooltip"><td><b>Página de dica de ferramenta</b></td><td>Página oculta exibida como um balão quando o usuário passa o mouse sobre um visual.</td></tr>
+</tbody></table></div></div>
+</div></details>
+</main></div>
+<footer class="br-footer"><div class="in"><span><b>Fonte:</b> arquivo exemplo-obras-municipais.pbit · documento gerado em 07/12/2026 09:45:53</span><span>Gerado com Hipermodelo · padrão visual do Design System gov.br</span></div></footer>
+<script>
+(function(){
+var root=document.documentElement,body=document.body;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+/* altura do cabeçalho -> offsets dos elementos fixos */
+var hdr=document.getElementById('hdr');
+function hh(){root.style.setProperty('--hh',hdr.offsetHeight+'px')}hh();
+if(window.ResizeObserver)new ResizeObserver(hh).observe(hdr);else window.addEventListener('resize',hh);
+/* tema */
+var tb=document.getElementById('theme'),tl=tb.querySelector('.lbl');
+function setT(t){root.setAttribute('data-theme',t);tl.textContent=t==='dark'?'Tema claro':'Tema escuro';store('pbi-doc-theme',t)}
+if(load('pbi-doc-theme'))setT(load('pbi-doc-theme'));
+tb.onclick=function(){setT(root.getAttribute('data-theme')==='dark'?'light':'dark')};
+/* menu recolhível: desktop = encaixado/recolhido; telas menores = gaveta */
+var mb=document.getElementById('menuBtn'),mq=window.matchMedia('(min-width:1200px)');
+function docked(){return mq.matches}
+function sync(){var open=docked()?!body.classList.contains('menu-collapsed'):body.classList.contains('menu-open');mb.setAttribute('aria-expanded',open)}
+if(load('pbi-doc-menu')==='collapsed')body.classList.add('menu-collapsed');
+function toggleMenu(force){
+ if(docked()){var c=force===undefined?!body.classList.contains('menu-collapsed'):!force;body.classList.toggle('menu-collapsed',c);store('pbi-doc-menu',c?'collapsed':'open')}
+ else body.classList.toggle('menu-open',force===undefined?!body.classList.contains('menu-open'):force);
+ sync()}
+mb.onclick=function(){toggleMenu()};
+document.getElementById('menuClose').onclick=function(){toggleMenu(false)};
+document.getElementById('scrim').onclick=function(){toggleMenu(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('menu-open'))toggleMenu(false)});
+(mq.addEventListener?mq.addEventListener('change',function(){body.classList.remove('menu-open');sync()}):0);sync();
+document.querySelectorAll('.br-menu a').forEach(function(a){a.addEventListener('click',function(){if(!docked())toggleMenu(false)})});
+document.querySelectorAll('.menu-toggle').forEach(function(b){b.onclick=function(){var s=b.parentElement.nextElementSibling,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);s.hidden=!o}});
+/* expandir/recolher blocos */
+var ex=document.getElementById('expand'),el=ex.querySelector('.lbl'),open=false;
+ex.onclick=function(){open=!open;document.querySelectorAll('main details.sec, main details.tcard').forEach(function(d){d.open=open});el.textContent=open?'Recolher seções':'Expandir seções'};
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+function openTarget(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var t=document.getElementById(id);if(!t)return;var p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}}
+window.addEventListener('hashchange',openTarget);openTarget();
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=decodeURIComponent(a.getAttribute('href').slice(1)),t=document.getElementById(id);if(!t)return;
+ e.preventDefault();var p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}
+ try{history.replaceState(null,'','#'+id)}catch(_){}requestAnimationFrame(function(){t.scrollIntoView({block:'start'})})});
+/* filtro de medidas */
+var q=document.getElementById('q'),qe=document.getElementById('qexpr'),qc=document.getElementById('qcount');
+var ms=[].slice.call(document.querySelectorAll('details.measure'));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+ms.forEach(function(m){m._s=norm(m.dataset.s);m._e=null});
+function f(){var v=norm(q.value.trim()),n=0;ms.forEach(function(m){var hit=!v||m._s.indexOf(v)>-1;if(!hit&&qe.checked){if(m._e===null)m._e=norm(m.querySelector('pre').textContent);hit=m._e.indexOf(v)>-1}m.classList.toggle('hidden',!hit);if(hit)n++});
+document.querySelectorAll('.mcat').forEach(function(c){c.classList.toggle('hidden',!c.querySelector('details.measure:not(.hidden)'))});qc.textContent=v?n+' de '+ms.length+' medidas':''}
+q.addEventListener('input',f);qe.addEventListener('change',f);
+/* item ativo no menu */
+var items=[].slice.call(document.querySelectorAll('.br-menu > .menu-item'));
+var secs=items.map(function(i){return document.querySelector(i.querySelector('a').getAttribute('href'))});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=secs.indexOf(e.target);items.forEach(function(it,j){it.classList.toggle('on',k===j)})}})},{rootMargin:'-90px 0px -70% 0px'});
+secs.forEach(function(s){s&&io.observe(s)});
+})();
+</script>
+</body>
+</html>
