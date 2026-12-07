@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.1.0
+
+- Nova página de apresentação antes da tela de geração: explica o que o Hipermodelo faz, como funciona em três passos, o que vem no documento e reforça que nenhum arquivo é enviado ou armazenado. O botão **Começar agora** leva à tela de geração (endereço `#gerar`, que também pode ser usado como atalho).
+- Nova opção **Ocultar a data de geração do documento**: remove a data da capa, da ficha técnica e do rodapé do documento gerado.
+- Atalho **Gerar documentação** no cabeçalho e link **Início** na tela de geração.
+- Animações discretas na apresentação, desativadas automaticamente para quem configura o sistema com movimento reduzido.
+- Teste automático cobre a apresentação e a nova opção.
+
 ## 1.0.0
 
 Primeira versão pública.

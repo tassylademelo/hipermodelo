@@ -18,6 +18,8 @@ def main():
     css = (SRC / 'doc.css').read_text(encoding='utf-8').strip()
     runtime = (SRC / 'doc-runtime.js').read_text(encoding='utf-8').strip()
     engine = (SRC / 'engine.js').read_text(encoding='utf-8').replace('__VERSION__', version)
+    intro_css = (SRC / 'intro.css').read_text(encoding='utf-8').strip()
+    intro_html = (SRC / 'intro.html').read_text(encoding='utf-8').strip()
 
     # o motor e o runtime ficam dentro de <script>: não podem conter o fechamento da tag
     for name, text in (('engine.js', engine), ('doc-runtime.js', runtime)):
@@ -26,7 +28,9 @@ def main():
     if '</style' in css.lower():
         raise SystemExit('doc.css contém "</style"')
 
-    html = (template.replace('/*__DOC_CSS__*/', css)
+    html = (template.replace('/*__INTRO_CSS__*/', intro_css)
+                    .replace('<!--__INTRO_HTML__-->', intro_html)
+                    .replace('/*__DOC_CSS__*/', css)
                     .replace('/*__DOC_JS__*/', runtime)
                     .replace('/*__ENGINE__*/', engine)
                     .replace('__VERSION__', version))

@@ -6,14 +6,14 @@ O arquivo é lido **só no seu navegador**: nada é enviado para a internet.
 
 👉 **[Usar o Hipermodelo](https://tassylademelo.github.io/hipermodelo/)** · [Ver um documento de exemplo](https://tassylademelo.github.io/hipermodelo/exemplo.html) · [Baixar para usar offline](https://github.com/tassylademelo/hipermodelo/releases/latest)
 
-![Tela do Hipermodelo](docs/tela-hipermodelo.png)
+![Página inicial do Hipermodelo](docs/tela-inicial.png)
 
 ---
 
 ## Como usar
 
 1. No **Power BI Desktop**, abra o relatório e vá em **Arquivo › Exportar › Modelo do Power BI**. Isso gera um arquivo `.pbit`, que leva o modelo e o layout do relatório, mas **não os dados**.
-2. Abra o Hipermodelo e arraste o `.pbit` para a área indicada.
+2. Abra o Hipermodelo, clique em **Começar agora** e arraste o `.pbit` para a área indicada. Para ir direto à tela de geração, use o endereço terminado em `#gerar`.
 3. Confira a pré-visualização e clique em **Baixar documento (.html)**.
 
 O documento gerado é um único arquivo HTML: abre em qualquer navegador, pode ser enviado por e-mail e pode ser impresso ou salvo em PDF pelo próprio navegador.
@@ -22,7 +22,14 @@ O documento gerado é um único arquivo HTML: abre em qualquer navegador, pode s
 
 ### Opções
 
-Em **Opções do documento** você pode trocar o nome do modelo exibido e a trilha de navegação (breadcrumb), ocultar os endereços de servidor nas strings de conexão e incluir ou não a seção de páginas e visuais.
+Em **Opções do documento** você pode:
+
+- trocar o nome do modelo exibido e a trilha de navegação (breadcrumb);
+- ocultar os endereços de servidor nas strings de conexão;
+- ocultar a data de geração do documento;
+- incluir ou não a seção de páginas e visuais.
+
+![Tela de geração](docs/tela-hipermodelo.png)
 
 ## O que o documento traz
 
@@ -47,7 +54,7 @@ Cada seção começa com um resumo em linguagem simples e segue com o detalhamen
 
 - O Hipermodelo é uma página estática. O `.pbit` é aberto e processado pelo seu navegador e **não é enviado a nenhum servidor**.
 - O `.pbit` não contém os dados do relatório, só a estrutura (tabelas, colunas, fórmulas, consultas e layout).
-- As strings de conexão podem conter endereços de servidor. Use a opção **Ocultar servidores** antes de compartilhar o documento fora da equipe.
+- As strings de conexão podem conter endereços de servidor. Use a opção **Ocultar servidores** antes de compartilhar o documento fora da equipe. Se não quiser divulgar quando o documento foi gerado, use **Ocultar a data de geração**.
 - A página carrega as fontes Rawline (CDN do gov.br) e Raleway (Google Fonts). Sem internet, o navegador usa uma fonte do sistema e tudo continua funcionando.
 
 ## Limitações conhecidas
@@ -65,7 +72,9 @@ Encontrou um problema? Abra uma [issue](https://github.com/tassylademelo/hipermo
 
 ```
 src/
-  index.template.html   tela do Hipermodelo
+  index.template.html   tela do Hipermodelo (estrutura, tela de geração e navegação)
+  intro.html            página de apresentação
+  intro.css             estilos e animações da apresentação
   engine.js             leitura do .pbit e montagem do documento
   doc.css               estilos do documento gerado (tokens do DS gov.br)
   doc-runtime.js        interações do documento (menu, tema, busca)
